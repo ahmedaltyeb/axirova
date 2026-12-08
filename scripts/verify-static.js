@@ -2,10 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { renderPaths, indexablePaths, redirects } from './search-routes.js';
+import { renderPaths, indexablePaths, redirects, pageFile } from './search-routes.js';
 import { COMPANY, languagePath, basePath, pathLanguage } from '../src/utils/company.js';
 const root = path.resolve(process.argv[2] || 'dist');
-const readPage = route => fs.readFileSync(path.join(root, route.replace(/^\//,''), 'index.html'), 'utf8');
+const readPage = route => fs.readFileSync(path.join(root, pageFile(route)), 'utf8');
 const decode = s => s.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 const text = s => decode(s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')).trim();
 let schemas = 0, links = 0;
@@ -27,7 +27,7 @@ for (const route of renderPaths) {
  assert.equal(graph.find(x=>x['@type']==='Organization').name,COMPANY.name);
  assert.ok(!graph.some(x=>x.aggregateRating||x.review));schemas++;
  for(const faq of graph.filter(x=>x['@type']==='FAQPage'))for(const q of faq.mainEntity){assert.ok(text(html).includes(q.name),route+' visible FAQ question');assert.ok(text(html).includes(q.acceptedAnswer.text),route+' visible FAQ answer');}
- for(const m of html.matchAll(/href="(\/[^"#]*)"/g)){const url=new URL(decode(m[1]),COMPANY.origin);const file=path.resolve(root,'.'+url.pathname);assert.ok(file.startsWith(root));assert.ok(fs.existsSync(file)||redirects[basePath(url.pathname)],route+' internal link '+m[1]);links++;}
+ for(const m of html.matchAll(/href="(\/[^"#]*)"/g)){const url=new URL(decode(m[1]),COMPANY.origin);const file=path.resolve(root,'.'+url.pathname);assert.ok(file.startsWith(root));assert.ok((fs.existsSync(file)&&fs.statSync(file).isFile())||fs.existsSync(path.join(root,pageFile(url.pathname)))||redirects[basePath(url.pathname)],route+' internal link '+m[1]);links++;}
  assert.ok(!html.includes('https://axirova.ae'),route+' stale domain');
 }
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>decode(x[1]));assert.equal(urls.length,indexablePaths.length*2);for(const url of urls){assert.ok(url.startsWith(COMPANY.origin));assert.ok(indexablePaths.includes(basePath(new URL(url).pathname)));}

@@ -2,7 +2,7 @@ import { build } from 'vite';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { renderPaths, redirects } from './search-routes.js';
+import { renderPaths, redirects, pageFile } from './search-routes.js';
 import { COMPANY, languagePath } from '../src/utils/company.js';
 import './generate-seo.js';
 const index = process.argv.indexOf('--outDir');
@@ -15,14 +15,14 @@ const { render } = await import(pathToFileURL(path.resolve(ssrDir, 'entry-server
 const template = readFileSync(path.join(outDir, 'index.html'), 'utf8');
 const warn = console.error;
 console.error = (...args) => { if (!String(args[0]).startsWith('Warning: useLayoutEffect does nothing on the server')) warn(...args); };
-function writePage(route, html) { const dest = path.join(outDir, route.replace(/^\//, ''), 'index.html'); mkdirSync(path.dirname(dest), { recursive: true }); writeFileSync(dest, html); }
+function writePage(route, html) { const dest = path.join(outDir, pageFile(route)); mkdirSync(path.dirname(dest), { recursive: true }); writeFileSync(dest, html); }
 try {
  for (const route of renderPaths) {
   const { html, head, lang, dir } = render(route);
   if (!html.includes('<h1') || !head.includes('rel="canonical"')) throw new Error('Incomplete static render: ' + route);
   let page = template.replace(/<html[^>]*>/, `<html lang="${lang}" dir="${dir}">`).replace(/<title[^>]*>[\s\S]*?<\/title>/, '').replace('</head>', `${head}</head>`).replace('<div id="root"></div>', `<div id="root" data-prerendered="true" data-route="${route.replace(/\/$/, '')}">${html}</div>`);
-  writePage(route, page);
-  if (route === '/404') writeFileSync(path.join(outDir, '404.html'), page);
+  // The router renders the Arabic home link as /ar, which hosts redirect to the canonical /ar/.
+  writePage(route, page.replaceAll('href="/ar"', 'href="/ar/"'));
  }
  const origin = (process.env.VITE_SITE_URL || COMPANY.origin).replace(/\/$/, '');
  for (const [from, to] of Object.entries(redirects)) for (const lang of ['en', 'ar']) {

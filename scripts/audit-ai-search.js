@@ -18,7 +18,8 @@ if (artifact) {
   if (request.origin !== COMPANY.origin) throw new Error('Artifact audit must stay on company origin');
   let file = path.resolve(root, '.' + decodeURIComponent(request.pathname));
   if (!file.startsWith(root + path.sep) && file !== root) return new Response('', { status: 403 });
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (file !== root && fs.existsSync(`${file}.html`)) file = `${file}.html`;
+  else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) return new Response('', { status: 404 });
   return new Response(options.method === 'HEAD' ? null : fs.readFileSync(file), { status: 200, headers: { 'Content-Type': file.endsWith('.txt') ? 'text/plain' : file.endsWith('.xml') ? 'application/xml' : 'text/html' } });
  };

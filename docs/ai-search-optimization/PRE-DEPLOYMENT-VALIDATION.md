@@ -146,3 +146,15 @@ Sections 1 to 10 describe the state before these changes. Nothing was deployed o
 - After both changes, in the isolated copy: build, 16 of 16 tests, ESLint, static SEO check and JavaScript budget passed.
 
 **Result:** still not ready for a Git-based staging build, because required item 2 (commit the implementation) is open.
+
+## 12. Trailing-slash fix (8 December 2026)
+
+Item 2 was later committed (`ba6a348`) and pushed. The Netlify deploy preview confirmed real 404s, but also redirected `/about` to `/about/`, away from the canonical and sitemap URLs.
+
+- Pages are now written as `about.html` instead of `about/index.html`; the English and Arabic home pages stay `index.html`.
+- The Arabic home link in generated pages now points to `/ar/`. In-app navigation still shows `/ar`.
+- `vercel.json` gained `cleanUrls` so Vercel can serve the new files.
+- The local preview, static verifier and OpenAEO adapter follow the new layout.
+- Local result: build, 16 tests, ESLint, static check and size budget pass; all 82 sitemap URLs return 200 without redirect in the local preview.
+
+**Pending:** confirm on a new Netlify and Vercel preview.
