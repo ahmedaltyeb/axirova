@@ -4,24 +4,28 @@ import { useLanguage } from "../context/LanguageContext";
 import { useContent } from "../content";
 import { services } from "../content/catalog";
 import { SITE } from "../utils/siteData";
+import { languagePath } from "../utils/company";
 import BrandLogo from "./BrandLogo";
 import AssistantLauncher from "./AssistantLauncher";
 import SiteFooter from "./SiteFooter";
 
 export default function SiteLayout() {
   const { c, pick } = useContent();
-  const { lang, setLang } = useLanguage();
+  const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(
-    () => localStorage.getItem("axirova-theme") || "dark",
+    () => "light",
   );
+  useEffect(() => {
+    try { setTheme(localStorage.getItem("axirova-theme") || "light"); } catch { /* Default theme. */ }
+  }, []);
   const location = useLocation();
   const main = useRef(null);
   const previous = useRef(location.pathname);
   const mega = useRef(null);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("axirova-theme", theme);
+    try { localStorage.setItem("axirova-theme", theme); } catch { /* Optional storage. */ }
   }, [theme]);
   useEffect(() => {
     setOpen(false);
@@ -42,24 +46,32 @@ export default function SiteLayout() {
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, []);
+  useEffect(() => {
+    const closeOutside = (event) => {
+      if (mega.current?.open && !mega.current.contains(event.target)) {
+        mega.current.open = false;
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
   const keys = [
     "home",
     "products",
-    "industries",
     "work",
-    "insights",
     "about",
+    "insights",
     "contact",
   ];
   return (
-    <>
+    <div className="site-shell direction-two">
       <a href="#main" className="skip-link">
         {c.skip}
       </a>
       <header className="site-header">
         <div className="shell nav-row">
           <Link to="/" aria-label="Axirova">
-            <BrandLogo height={36} />
+            <BrandLogo variant="wordmark" />
           </Link>
           <button
             className="menu-toggle"
@@ -98,13 +110,13 @@ export default function SiteLayout() {
             ))}
           </nav>
           <div className="nav-actions">
-            <button
+            <a
               className="language"
-              onClick={() => setLang(lang === "en" ? "ar" : "en")}
+              href={(import.meta.env.VITE_GH_PAGES === "true" ? import.meta.env.BASE_URL + "#" : "") + languagePath(location.pathname, lang === "en" ? "ar" : "en") + location.search + location.hash}
               lang={lang === "en" ? "ar" : "en"}
             >
               {lang === "en" ? "العربية" : "EN"}
-            </button>
+            </a>
             <button
               className="theme-button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -112,8 +124,8 @@ export default function SiteLayout() {
             >
               ◐
             </button>
-            <Link className="button small nav-cta" to="/contact">
-              {c.start} <span aria-hidden>↗</span>
+            <Link className="button small nav-cta" to="/contact?intent=quotation">
+              {lang === "ar" ? "اطلب عرض سعر" : "Get a Quote"} <span aria-hidden>↗</span>
             </Link>
           </div>
         </div>
@@ -132,8 +144,9 @@ export default function SiteLayout() {
         </Suspense>
       </main>
       <SiteFooter />
+      <div className="contact-utilities">
       <a
-        className="whatsapp-float"
+        className="contact-whatsapp"
         href={`https://wa.me/${SITE.phone.replace(/\D/g, "")}`}
         target="_blank"
         rel="noreferrer"
@@ -150,8 +163,10 @@ export default function SiteLayout() {
             fill="currentColor"
           />
         </svg>
+        <span className="sr-only">{c.whatsapp}</span>
       </a>
       <AssistantLauncher />
-    </>
+      </div>
+    </div>
   );
 }

@@ -1,51 +1,73 @@
-# Axirova Technology — AI & Digital Transformation Company (UAE)
+# AXIROVA AI Solutions & Quality Assurance
+
+> Build Smarter. Scale Faster. Software development, AI integration, business automation and quality assurance for businesses.
 
 ## Company
 
-Axirova Technology is a UAE-based software and AI company that builds intelligent digital solutions for businesses across the GCC (Gulf Cooperation Council) region. Founded by Ahmed Eltyeb Khalifa, Axirova specialises in AI-powered applications, business automation, custom SaaS platforms, mobile app development, and enterprise digital transformation.
+Website: https://axirova.si
+Location: Business Bay, Dubai, United Arab Emirates
+Email: info@axirova.si
+Phone: +971 50 135 6639
 
-Website: https://axirova.ae
-Location: United Arab Emirates
-Email: info@axirova.ae
-Phone: +971 52 930 7250
+## Services
 
-## What Axirova Does
+- [AI Solutions & Integration / حلول الذكاء الاصطناعي وتكاملها](https://axirova.si/services/ai-solutions-integration): Put intelligence to work. Keep the boundaries clear.
+- [AI Agents & Automation / وكلاء الذكاء الاصطناعي والأتمتة](https://axirova.si/services/ai-automation): Less repeated work. A clearer handoff.
+- [Custom Software Development / تطوير البرمجيات المخصصة](https://axirova.si/services/custom-software): Your workflow. A system built around it.
+- [SaaS Development / تطوير منصات SaaS](https://axirova.si/services/saas-product-development): A focused idea. A considered platform.
+- [ERP / CRM / POS Systems / أنظمة ERP وCRM ونقاط البيع](https://axirova.si/services/erp-pos-systems): Bring daily operations into view.
+- [Web & Mobile Applications / تطبيقات الويب والجوال](https://axirova.si/services/web-design-ui-ux): Useful journeys. In both directions.
+- [API & Backend Development / تطوير الواجهات البرمجية والأنظمة الخلفية](https://axirova.si/services/api-backend-development): Connect systems with clear contracts.
+- [Quality Assurance & Software Testing / ضمان الجودة واختبار البرمجيات](https://axirova.si/services/quality-assurance-testing): Know what works. See what needs attention.
+- [Digital Transformation / التحول الرقمي](https://axirova.si/services/digital-transformation): Find the bottleneck. Map the next step.
+- [Digital Marketing & SEO](https://axirova.si/services/digital-marketing)
 
-Axirova builds end-to-end technology solutions including:
+## Products and solutions
 
-- Custom iOS and Android mobile applications (Flutter, React Native)
-- AI assistants, computer vision systems, and predictive analytics
-- Business process automation and workflow optimisation
-- Multi-tenant SaaS platforms and cloud infrastructure
-- ERP, CRM, and POS systems for GCC businesses
-- Arabic-first UX design and localised digital products for the Gulf market
-- Enterprise systems for healthcare, F&B, real estate, retail, and government sectors
+- [Pharmexa / فارمكسا](https://axirova.si/products/pharmexa): Pharmacy sales, inventory, purchasing, and reporting in one bilingual workspace. Local Desktop or cloud browser editions.
+- [PharmaDesk / فارما ديسك](https://axirova.si/products/pharmaxpsm): A locally installed desktop application for pharmacies, running on localhost, with an Arabic dashboard, point of sale, medicine catalog, inventory and reports.
+- [UDrive / يو درايف](https://axirova.si/products/udrive): Car listings, vehicle details, booking requests, and an admin workspace.
+- [SolarERP / سولار ERP](https://axirova.si/products/solarerp): Field-service ERP
+- [Mohamina / محامينا](https://axirova.si/products/mohamina): A web SaaS for law firms, including a typing-center module, built with Django and Next.js. Part of the Smart Lawyer legal technology ecosystem.
+- [AXIROVA Fleet / أسطول أكسيروفا](https://axirova.si/products/axirova-fleet): GPS fleet tracking
+- [Axirova OS / نظام أكسيروفا](https://axirova.si/products/axirova-os): Agency operating system
 
-## Core Products
+Product entries distinguish actual interface captures and concept illustrations. Commercial availability and scope are confirmed on enquiry. PharmaDesk is a locally installed desktop application running on localhost; it is separate from Pharmexa.
 
-1. PharmaX — Cloud-based pharmacy management system (inventory, billing, prescriptions, multi-branch)
-2. Restaurant Insight Hub — Operations, orders, kitchen management, and analytics for restaurants
-3. Real Estate Hub — Property listings, client management, and deal pipeline tracking
-4. AI Automation Hub — Centralised platform for deploying AI agents and automating workflows
-5. AXIROVA ERP Suite — Integrated ERP covering inventory, finance, HR, and procurement
+## Projects and software showcases
 
-## Industries Served
+- [PharmaDesk · Pharmacy desktop application / فارما ديسك · تطبيق سطح مكتب للصيدليات](https://axirova.si/work/pharmadesk-workspace): A locally installed desktop application running on localhost. Explore its Arabic dashboard, point of sale, medicine catalog, inventory and reports through actual screenshots with demo data.
+- [Pharmexa · Pharmacy management system / فارمكسا · نظام إدارة الصيدليات](https://axirova.si/work/pharmacy-operations): A ready product showcase covering pharmacy sales, inventory, purchasing and reports, with Arabic and English interfaces.
+- [UDrive · Car rental system / يو درايف · نظام تأجير السيارات](https://axirova.si/work/rental-workspace): A customer booking portal and an administration workspace for vehicles, brands, and rental requests.
+- [Smart Lawyer / المحامي الذكي](https://axirova.si/work/smart-lawyer): An Arabic AI legal assistant built in Flutter, using a custom RAG pipeline and Claude API for legal document drafting. The current work includes a UI redesign and Sira, a guided case assistant. The iOS app has been submitted for review.
+- [Hajn Al Khaleej / هجن الخليج](https://axirova.si/work/hajn-al-khaleej): A camel marketplace for the GCC, built with Flutter and Laravel. The project includes CTO leadership and development of a Camel Tourism & Experiences section.
+- [Baytak / بيتك](https://axirova.si/work/baytak): A home-services app prototype exploring AI-assisted appliance fault diagnosis from live video.
+- [ParkMe / بارك مي](https://axirova.si/work/parkme): A valet and car-services app with a completed MVP and V2 in development. AI-assisted mechanical fault diagnosis is planned for V3, rather than part of the current release.
+- [SouqView / سوق فيو](https://axirova.si/work/souqview): A stock-trading simulator combining AI and game features. A simulation experience, rather than a live brokerage service.
+- [HUSH UAE / هَش الإمارات](https://axirova.si/work/hush-uae): A gaming and escape-room app concept for Al Ain, with a proposed loyalty system. The booking website has been built; the mobile app remains a concept.
 
-Healthcare, Food & Beverage, Real Estate, Retail & Commerce, Professional Services, Government & Public Sector
+Showcases and project stages are not claims of customer outcomes. Placeholder insights are not published articles.
 
-## Technology Stack
+## Company and contact
 
-Frontend: Flutter, React Native, React
-Backend: Django, Laravel, Node.js
-AI: OpenAI, LangChain, Computer Vision, Audio AI
-Cloud: AWS, GCP, Firebase
-Databases: PostgreSQL, MongoDB, Redis
-Infrastructure: Docker, REST APIs, CI/CD
+- [About AXIROVA](https://axirova.si/about)
+- [Contact](https://axirova.si/contact)
+- [Services](https://axirova.si/services)
+- [Products](https://axirova.si/products)
+- [Our Work](https://axirova.si/work)
 
-## Contact
+## Languages
 
-To start a project: https://axirova.ae/#contact
-To schedule a call: https://axirova.ae/#contact
-LinkedIn: https://linkedin.com/company/axirova
-Twitter/X: https://twitter.com/axirovaa
-GitHub: https://github.com/axirova
+English uses the existing root URLs. Arabic equivalents are under /ar/.
+- [English home](https://axirova.si/)
+- [Arabic home](https://axirova.si/ar/)
+- [Arabic services](https://axirova.si/ar/services)
+- [Arabic products](https://axirova.si/ar/products)
+- [Arabic work](https://axirova.si/ar/work)
+- [Arabic contact](https://axirova.si/ar/contact)
+
+## Confirmed social profiles
+
+- [linkedin](https://www.linkedin.com/company/axirova)
+- [instagram](https://www.instagram.com/axirova.ai/)
+- [snapchat](https://www.snapchat.com/@axirova.ai)

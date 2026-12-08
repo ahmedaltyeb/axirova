@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  },
+  "files": [
+    "../../src/utils/company.js",
+    "../../src/content/serviceAnswers.js",
+    "../../src/content/formCopy.js",
+    "../../src/content/legalCopy.js"
+  ]
+}

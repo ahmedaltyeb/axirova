@@ -31,7 +31,7 @@ export default {
     title: "Your operations.",
     accent: "Your next advantage.",
     intro:
-      "We build the software and automation systems that turn operations into growth.",
+      "AXIROVA builds software, AI integrations and automation for businesses in Dubai, UAE, with Arabic and English experiences.",
     sub: "Custom software, connected products, and practical AI. Built around your business. Designed for the region.",
     secondary: "Explore our solutions",
     quote: "Tell us what you want to build",
@@ -40,9 +40,11 @@ export default {
       "Arabic & English by design",
       "Built around your workflows",
     ],
-    metrics: [
-      "Projects delivered · TODO: verified figure",
-      "Client outcomes · TODO: verified evidence",
+    metrics: ["Custom software", "Connected workflows", "Arabic & English"],
+    metricText: [
+      "Web, mobile, and business platforms",
+      "Integrations and practical automation",
+      "Interfaces designed for your team",
     ],
     tech: "THE RIGHT TECHNOLOGY. ONE CONNECTED SYSTEM.",
     problem: "What’s holding your business back?",
@@ -94,7 +96,7 @@ export default {
       "Purpose-built products for specialized operations. Explore the direction, then talk to us about fit and availability.",
     industries:
       "Technology that understands the context behind your operations.",
-    work: "Explore our product interfaces and illustrative project directions.",
+    work: "Explore Pharmexa, PharmaDesk and UDrive through real product interfaces and workflows.",
     insights:
       "Draft perspectives on software, automation, and building for the region. Editorial placeholders awaiting review.",
     about:
@@ -111,8 +113,12 @@ export default {
       "Connect and extend your operations.",
       "A platform for complex requirements.",
     ],
-    price: "TODO: price after scope review",
-    features: "TODO: confirm included features and delivery scope",
+    price: "Proposal after discovery",
+    features: [
+      "Define one priority workflow and a focused first release.",
+      "Connect existing tools and plan improvements in stages.",
+      "Map complex requirements, integrations, and delivery milestones.",
+    ],
     models: ["Fixed-scope Project", "Ongoing Partner"],
     modelText: [
       "Defined deliverables, milestones, and an agreed scope.",
@@ -138,39 +144,6 @@ export default {
       "Yes. A focused first release helps validate the approach before expanding the system.",
     ],
   ],
-  form: {
-    urgency: "Issue priority",
-    priorities: [
-      "Low — general question",
-      "Normal — something is not working",
-      "High — operations are blocked",
-    ],
-    name: "Name",
-    company: "Company",
-    email: "Email",
-    whatsapp: "WhatsApp",
-    service: "Service",
-    budget: "Budget range",
-    message: "What would you like to improve?",
-    choose: "Select an option",
-    budgets: [
-      "To be discussed",
-      "Budget not yet defined",
-      "Budget approved — discuss privately",
-    ],
-    send: "Send enquiry",
-    sending: "Sending…",
-    success: "Thank you. Your enquiry was received.",
-    error:
-      "We couldn’t send your enquiry. Please try again or contact us directly.",
-    invalid: "Please check this field.",
-    contactRequired: "Enter a valid email or WhatsApp number.",
-    consent:
-      "I agree to the processing of my enquiry as described in the privacy notice.",
-    privacy: "Read privacy notice",
-    note: "Fields marked * are required. Provide an email or WhatsApp number.",
-    website: "Leave this field empty",
-  },
   detail: {
     gallery: "Inside the product",
     artwork: "Product concept illustration",
@@ -216,13 +189,6 @@ export default {
     result: "Suggested starting point",
     note: "Placeholder logic based on scope and integrations. No cost or delivery timeline is implied.",
     continue: "Discuss this scope",
-  },
-  legal: {
-    draft: "Draft notice — owner review required before launch.",
-    privacy:
-      "We use enquiry details to respond to your request. The form sends your name, company, contact details, and project information to the configured email or webhook provider. A short-lived rate-limit record helps reduce abuse. When AI mode is available, assistant messages are processed by OpenAI to generate replies. Chat history stays in page memory and is not saved by this website; provider retention policies may apply. Submitted assistant requests use the same enquiry pipeline. Language and theme preferences are stored in your browser. Do not send sensitive information. Contact us to ask about access, correction, or deletion. Retention periods and provider details must be confirmed before launch.",
-    terms:
-      "This website introduces Axirova’s services and product directions. Illustrative work, draft articles, product mockups, and pricing placeholders are not contractual commitments. Scope, availability, fees, intellectual property, and support are agreed in a separate written contract. Contact Axirova for clarification before relying on published information.",
   },
   notFound: "We couldn’t find that page.",
   notFoundText:

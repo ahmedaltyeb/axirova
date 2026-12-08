@@ -1,16 +1,20 @@
+import { COMPANY } from "./company";
 export const SITE = {
-  name: 'Axirova Technology',
-  tagline: 'AI-Powered Solutions & Digital Transformation for the GCC.',
-  ceo: 'Ahmed Eltyeb Khalifa',
+  name: COMPANY.name,
+  tagline: COMPANY.tagline,
+  ceo: 'Altayeb Khalifa',
+  cto: 'Ahmed Eltyeb Khalifa',
   founders: [
     { name: 'Ahmed Eltyeb Khalifa', portrait: 'images/team/founder-portrait.jpeg', width: 1122, height: 1402 },
     { name: 'Altayeb Khalifa', portrait: 'images/team/altayeb-khalifa.jpeg', width: 1145, height: 1374 },
   ],
-  email: 'info@axirova.ae',
-  phone: '+971 52 930 7250',
+  email: COMPANY.email,
+  phone: COMPANY.phone,
   social: {
+    instagram: COMPANY.social.instagram,
+    snapchat: COMPANY.social.snapchat,
     twitter: 'https://twitter.com/axirovaa',
-    linkedin: 'https://linkedin.com/company/axirova',
+    linkedin: COMPANY.social.linkedin,
     github: 'https://github.com/axirova',
   },
 };

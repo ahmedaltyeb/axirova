@@ -1,0 +1,37 @@
+/* About page body inspired by the approved reference; hero styles are untouched. */
+.about-company-body{color:var(--text);background:var(--bg)}
+.company-overview{display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center;padding-block:88px}
+.company-photo-stack{position:relative;min-height:510px;max-width:560px;width:100%}
+.company-photo{position:absolute;width:59%;margin:0;border-radius:22px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 12px 35px #07162514;background:#102b4c}
+.company-photo--0{inset-inline-start:0;top:0}.company-photo--1{inset-inline-end:0;bottom:0}
+.company-photo img{width:100%;height:310px;object-fit:cover;object-position:center 20%;display:block}
+.company-photo figcaption{padding:13px;color:#fff;background:#102b4c;font-size:11px;font-weight:500;line-height:1.5}
+.company-language-badge{position:absolute;inset-inline-end:0;top:40px;z-index:1;display:grid;gap:8px;padding:22px 24px;border-radius:16px 16px 16px 3px;background:#1263b5;color:#fff;box-shadow:0 8px 24px #1263b52a}
+.company-language-badge strong{font-size:25px;line-height:1.1}.company-language-badge span{font-size:10px}
+.company-overview-copy h2,.company-direction h2{font-size:clamp(29px,3vw,42px);font-weight:500;line-height:1.25;letter-spacing:-.025em;margin:18px 0 24px}
+.company-overview-copy em,.company-direction em{font-style:normal;color:var(--blue)}
+.company-overview-copy>p{color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 24px}.company-overview-copy h3{font-size:14px;margin-bottom:18px}
+.company-check-grid{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;font-size:12px;line-height:1.7}.company-check-grid li{display:flex;gap:9px}.company-check-grid li>span{color:var(--blue);font-weight:700}
+.company-capability-band{background:#1263b5;color:#fff}
+.company-capability-band>ul{list-style:none;padding-block:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-block:0}
+.company-capability-band li{display:flex;gap:16px;align-items:center;min-width:0}
+.company-band-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;border:1px solid #ffffff26;color:#fff}.company-band-icon svg{width:26px;height:26px}
+.company-capability-band h3{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 7px;color:#fff}.company-capability-band p{font-size:11px;line-height:1.7;color:#e0edfb;margin:0}
+.company-direction{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px;padding-block:88px}
+.company-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-block:28px 24px}
+.company-tabs button{border:1px solid var(--border);background:var(--bg2);color:var(--text);padding:12px 18px;min-height:44px;border-radius:30px;font-size:12px;cursor:pointer}
+.company-tabs button[aria-selected=true]{background:#1263b5;color:#fff;border-color:#1263b5}
+.company-tabs button:focus-visible,.company-tab-panel:focus-visible{outline:3px solid #1684ca;outline-offset:4px}
+.company-tab-panel{min-height:238px}.company-tab-panel h3{font-size:20px;line-height:1.5;margin:0 0 16px}.company-tab-panel p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
+.company-tab-panel ul{list-style:none;padding:0;display:grid;gap:12px;font-size:12px;line-height:1.65;margin:22px 0 0}.company-tab-panel li{display:flex;gap:9px}.company-tab-panel li>span{color:var(--blue)}
+.company-direction-image{margin:0;background:var(--bg2);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px #0716250c}
+.company-direction-image>img{width:100%;height:auto;display:block}.company-direction-image figcaption{padding:22px;display:grid;gap:12px;font-size:12px;line-height:1.6}.company-direction-image figcaption>span{color:var(--muted)}.company-direction-image a{color:var(--blue);font-weight:600;min-height:44px;display:flex;align-items:center}
+.company-founder-band{background:var(--bg2);border-block:1px solid var(--border);padding-block:72px}.company-founder-heading{max-width:760px;margin:0 auto 38px;text-align:center}.company-founder-heading h2{font-size:clamp(28px,3vw,38px);line-height:1.3;letter-spacing:-.025em;margin:16px 0 0}
+.company-founder-message{padding:40px;background:var(--bg);border:1px solid var(--border);border-radius:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:center}
+.company-quote-mark{display:block;color:var(--blue);font-size:62px;height:44px;line-height:1}.company-founder-quote>p{font-size:14px;color:var(--muted);line-height:1.9;margin:18px 0 0}
+.company-founder-signatures{display:grid;gap:22px;border-inline-start:1px solid var(--border);padding-inline-start:32px}.company-founder-signatures article{display:flex;align-items:center;gap:16px;min-width:0}
+.company-founder-signatures img{width:64px;height:64px;object-fit:cover;object-position:center 20%;border-radius:50%;flex-shrink:0}.company-founder-signatures h3{font-size:14px;line-height:1.5;margin:0 0 6px}.company-founder-signatures p{font-size:12px;color:var(--muted);margin:0}
+html[data-theme=dark] .company-photo{box-shadow:none}html[data-theme=dark] .company-capability-band{background:#102d4b;border-block:1px solid #345370}
+@media(max-width:1100px){.company-overview,.company-direction{gap:40px}.company-capability-band>ul{gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.company-founder-message{gap:30px;padding:32px}}
+@media(max-width:960px){.company-overview,.company-direction{grid-template-columns:1fr;gap:42px;padding-block:64px}.company-photo-stack{margin-inline:auto}.company-overview-copy{max-width:680px}.company-direction-image{max-width:680px;width:100%;margin-inline:auto}.company-founder-message{grid-template-columns:1fr}.company-founder-signatures{border-inline-start:0;border-top:1px solid var(--border);padding-inline-start:0;padding-top:26px;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.company-overview,.company-direction{padding-block:44px;gap:32px}.company-photo-stack{min-height:402px}.company-photo{border-width:4px;width:60%;border-radius:18px}.company-photo img{height:245px}.company-photo figcaption{font-size:10px;padding:11px}.company-language-badge{padding:18px;top:18px}.company-language-badge strong{font-size:21px}.company-language-badge span{font-size:9px}.company-overview-copy h2,.company-direction h2{font-size:30px}.company-check-grid{gap:12px;font-size:11px}.company-capability-band>ul{grid-template-columns:1fr;padding-block:28px;gap:24px}.company-capability-band h3{font-size:17px}.company-capability-band p{font-size:12px}.company-tabs{gap:7px}.company-tabs button{padding:11px 14px}.company-tab-panel{min-height:270px}.company-direction-image figcaption{padding:18px}.company-founder-band{padding-block:44px}.company-founder-message{padding:24px;gap:26px}.company-founder-quote>p{font-size:13px}.company-founder-signatures{grid-template-columns:1fr}.company-founder-heading{margin-bottom:28px}.company-founder-signatures h3{font-size:13px}}

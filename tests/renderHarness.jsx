@@ -12,7 +12,13 @@ import Calculator from "../src/pages/Calculator";
 import Legal from "../src/pages/Legal";
 import NotFound from "../src/pages/NotFound";
 import SiteLayout from "../src/components/SiteLayout";
+import DigitalMarketing from "../src/pages/DigitalMarketing";
+import MarketingQuote from "../src/pages/MarketingQuote";
+import MarketingAdmin from "../src/pages/MarketingAdmin";
 const pages = {
+  DigitalMarketing,
+  MarketingQuote,
+  MarketingAdmin,
   Home,
   Collection,
   Pricing,

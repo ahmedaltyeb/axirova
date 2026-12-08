@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://axirova.netlify.app/sitemap.xml
+Disallow: /admin/
+Disallow: /ar/admin/
+Sitemap: https://axirova.si/sitemap.xml

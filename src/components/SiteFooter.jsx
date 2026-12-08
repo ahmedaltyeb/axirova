@@ -5,6 +5,16 @@ import { SITE } from "../utils/siteData";
 import BrandLogo from "./BrandLogo";
 
 const paths = {
+  snapchat: (
+    <path d="M12 3c-3 0-4.5 2.2-4.5 5v2l-1.8-.5c-1-.3-1.5.8-.6 1.4l2.1 1c-.4 2.2-1.8 3.7-4.2 4.4.5 1.1 1.5 1.5 3 1.6l.5 1.6c1.5-.6 2.5-.2 3.5.5a3.5 3.5 0 0 0 4 0c1-.7 2-1.1 3.5-.5l.5-1.6c1.5-.1 2.5-.5 3-1.6-2.4-.7-3.8-2.2-4.2-4.4l2.1-1c.9-.6.4-1.7-.6-1.4l-1.8.5V8c0-2.8-1.5-5-4.5-5Z" />
+  ),
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+    </>
+  ),
   linkedin: (
     <>
       <path d="M5 9v10M5 5v.1M10 19V9h4v2c1-3 6-3 6 2v6M10 13c0-3 4-3 4 0v6" />
@@ -37,6 +47,13 @@ const paths = {
   ),
   arrow: <path d="M5 19 19 5M5 5h14v14" />,
 };
+const socialLabels = {
+  instagram: "Instagram",
+  snapchat: "Snapchat",
+  twitter: "X",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+};
 function Icon({ name }) {
   return (
     <svg
@@ -64,6 +81,8 @@ export default function SiteFooter() {
           company: "الشركة",
           solutions: "الحلول",
           connect: "تواصل معنا",
+          email: "راسلنا",
+          call: "اتصل بنا",
           follow: "تابع أكسيروفا",
           location: "الإمارات العربية المتحدة",
           language: "بالعربية والإنجليزية",
@@ -79,6 +98,8 @@ export default function SiteFooter() {
           company: "Company",
           solutions: "Solutions",
           connect: "Let’s connect",
+          email: "Email us",
+          call: "Call us",
           follow: "Follow AXIROVA",
           location: "United Arab Emirates",
           language: "Arabic & English",
@@ -104,7 +125,7 @@ export default function SiteFooter() {
         <div className="footer-columns">
           <div className="footer-brand">
             <Link to="/" aria-label="AXIROVA">
-              <BrandLogo height={44} />
+              <BrandLogo variant="wordmark" />
             </Link>
             <p>{copy.brand}</p>
             <span className="footer-social-label">{copy.follow}</span>
@@ -115,14 +136,8 @@ export default function SiteFooter() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`AXIROVA ${name === "twitter" ? "X" : name === "linkedin" ? "LinkedIn" : "GitHub"}`}
-                  title={
-                    name === "twitter"
-                      ? "X"
-                      : name === "linkedin"
-                        ? "LinkedIn"
-                        : "GitHub"
-                  }
+                  aria-label={`AXIROVA ${socialLabels[name]}`}
+                  title={socialLabels[name]}
                 >
                   <Icon name={name} />
                 </a>
@@ -154,17 +169,26 @@ export default function SiteFooter() {
               </Link>
             ))}
             <Link to="/request-demo">{c.demo}</Link>
+            <Link to="/services/digital-marketing">
+              {lang === "ar" ? "التسويق الرقمي" : "Digital Marketing"}
+            </Link>
             <Link to="/calculator">{c.estimator.title}</Link>
           </nav>
           <div className="footer-contact">
             <h3>{copy.connect}</h3>
             <a href={`mailto:${SITE.email}`}>
               <Icon name="mail" />
-              <span dir="ltr">{SITE.email}</span>
+              <span className="footer-contact-body">
+                <small>{copy.email}</small>
+                <strong dir="ltr">{SITE.email}</strong>
+              </span>
             </a>
             <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
               <Icon name="phone" />
-              <span dir="ltr">{SITE.phone}</span>
+              <span className="footer-contact-body">
+                <small>{copy.call}</small>
+                <strong dir="ltr">{SITE.phone}</strong>
+              </span>
             </a>
             <p>
               <Icon name="pin" />

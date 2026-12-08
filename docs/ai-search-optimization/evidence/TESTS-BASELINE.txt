@@ -1,0 +1,25 @@
+
+> axirova-website@1.0.0 test
+> node --test tests/*.test.js
+
+✔ Apps Script saves once, retries email, and blocks unauthorized writes (51.1883ms)
+✔ assistant contracts, bilingual guided flows, provider grounding and fallback (264.0421ms)
+✔ all page copy has Arabic parity (10.4282ms)
+✔ catalog routes have unique slugs and bilingual fields (3.1245ms)
+✔ enquiry delivery and abuse controls (126.5307ms)
+✔ Google delivery requires acknowledgement of both sheet and email (10.1232ms)
+✔ department copy has English and Arabic structural parity (8.6077ms)
+✔ approved launch prices, billing types, quantities, and integer pricing (34.1268ms)
+✔ all wizard input groups validate on the server (22.9217ms)
+✔ marketing persistence, notifications, admin authorization, revisions, finalization, and exports (1370.6467ms)
+✔ official totals, expiry, and CSV formula protection (3.669ms)
+✔ Netlify adapter preserves enquiry status, origin checks, and payload limits (131.0203ms)
+✔ every page template renders in English and Arabic (2331.6143ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3249.6412

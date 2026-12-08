@@ -2,11 +2,15 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useContent } from "../content";
 
 const QuoteForm = lazy(() => import("./QuoteForm"));
-export default function DeferredQuoteForm() {
+export default function DeferredQuoteForm({ eager = false }) {
   const { lang } = useContent();
   const container = useRef(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
+    if (eager) {
+      setActive(true);
+      return;
+    }
     if (!("IntersectionObserver" in window)) {
       setActive(true);
       return;

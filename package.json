@@ -6,18 +6,23 @@
   "homepage": "https://ahmedaltyeb.github.io/axirova/",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-seo.js && vite build",
+    "build": "node scripts/build-site.js",
     "test": "node --test tests/*.test.js",
     "test:performance": "node scripts/check-performance.js",
     "preview": "vite preview",
     "lint": "eslint .",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "test:seo": "node scripts/verify-static.js",
+    "preview:static": "node scripts/preview-static.js",
+    "audit:ai": "node scripts/audit-ai-search.js"
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",
     "@hookform/resolvers": "^7.0.1",
+    "bidi-shaper": "0.1.2",
     "framer-motion": "^11.0.0",
+    "pdfkit": "0.20.2",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "react-helmet-async": "^3.0.0",

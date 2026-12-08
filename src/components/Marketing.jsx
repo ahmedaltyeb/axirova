@@ -18,21 +18,45 @@ export function Cards({ items, base }) {
   const { c, pick } = useContent();
   return (
     <div className="card-grid">
-      {items.map((item, i) => (
+      {items.map((item) => (
         <Link
-          className={`feature-card ${base === "products" || item.image ? "product-card" : ""}`}
+          className={`feature-card ${base === "services" ? "service-card" : ""} ${base === "products" || item.image ? "product-card" : ""}`}
           key={item.slug}
           to={`/${base}/${item.slug}`}
         >
           {(base === "products" || item.image) && (
             <ProductVisual product={item} />
           )}
-          <div className="card-top">
-            <span className="card-number">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span aria-hidden>↗</span>
-          </div>
+          {item.mobileApp && !item.image && <div className="mobile-project-mark" aria-hidden="true"><span>{item.monogram}</span><small>AXIROVA / MOBILE</small></div>}
+          {base === "services" && (
+            <div className="card-top" aria-hidden="true">
+              <span className="service-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {item.group === "Build" ? (
+                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" />
+                  ) : item.group === "Automate" ? (
+                    <>
+                      <path d="m13 2-9 12h7l-1 8 10-13h-7Z" />
+                    </>
+                  ) : (
+                    <>
+                      <path d="M4 18 11 11l4 4 6-9M15 6h6v6M3 4v17h18" />
+                    </>
+                  )}
+                </svg>
+              </span>
+              <span className="card-open">↗</span>
+            </div>
+          )}
+          <div className="card-content">
+          {item.status && <span className="section-label">{pick(item.status)}</span>}
           <h3>{pick(item.title)}</h3>
           <p>{pick(item.desc)}</p>
           {item.placeholder && (
@@ -43,6 +67,7 @@ export function Cards({ items, base }) {
           <span className="card-link">
             {c.explore} <span aria-hidden>→</span>
           </span>
+          </div>
         </Link>
       ))}
     </div>
@@ -62,7 +87,7 @@ export function PricingCards() {
             <h3>{name}</h3>
             <p>{c.pricing.desc[i]}</p>
             <strong className="price-placeholder">{c.pricing.price}</strong>
-            <p className="placeholder-label">{c.pricing.features}</p>
+            <p className="engagement-scope">{c.pricing.features[i]}</p>
             <Link
               className={i === 1 ? "button" : "button secondary"}
               to="/contact"

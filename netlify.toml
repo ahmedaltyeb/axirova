@@ -9,6 +9,22 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+[functions.marketing]
+  external_node_modules = ["pdfkit"]
+  included_files = ["integrations/marketing/fonts/**", "src/assets/icons/axirova-logo-horizontal.png"]
+
+[[redirects]]
+  from = "/services/digital-marketing-seo"
+  to = "/services/digital-marketing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/api/marketing"
+  to = "/.netlify/functions/marketing"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -31,7 +47,4 @@
   status = 200
   force = true
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all rewrite: every route is pre-rendered, and unknown URLs get dist/404.html with status 404.

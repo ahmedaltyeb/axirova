@@ -1,0 +1,18 @@
+{
+  "name": "openaeo-audit",
+  "version": "1.6.4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charlacsina/openaeo-audit.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "scripts": {
+    "audit": "node bin/cli.js"
+  },
+  "integrity": "sha512-/vsz+VGO2nF9ezPxCVtgbtrjL8QUj4gJEXUjym3JjhBByctIbgazHCtIysN4K52JChvju720Je8WUt37gbpXcA==",
+  "integrityVerified": true,
+  "scope": "Package integrity and audit-path review; not a full independent security assessment."
+}

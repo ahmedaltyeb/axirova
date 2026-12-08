@@ -1,61 +1,32 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useContent } from "../content";
-import { SITE } from "../utils/siteData";
-import Vision from "../components/Vision";
-import Values from "../components/Values";
+import AboutCompany from "../components/AboutCompany";
 import SEO from "../components/SEO";
 import { CTA } from "../components/Marketing";
 export default function AboutPage() {
-  const { c } = useContent();
+  const { c, lang } = useContent();
   return (
     <>
       <SEO title={c.nav.about} description={c.descriptions.about} />
-      <div className="page-intro shell">
-        <span className="eyebrow">AXIROVA / {c.nav.about}</span>
-        <h1>{c.descriptions.about}</h1>
-        <p>{c.aboutText}</p>
-        <div className="founder-note">
-          <span>{c.founder}</span>
-          {SITE.founders.map((founder) => (
-            <strong key={founder.name}>{founder.name}</strong>
-          ))}
-        </div>
-      </div>
-      <section
-        className="shell founder-message"
-        aria-labelledby="founder-message-title"
-      >
-        <div className="founder-portraits">
-          {SITE.founders.map((founder) => (
-            <figure className="founder-portrait" key={founder.name}>
-              <img
-                src={`${import.meta.env.BASE_URL}${founder.portrait}`}
-                alt={founder.name}
-                width={founder.width}
-                height={founder.height}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>{founder.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="founder-message-copy">
-          <span className="eyebrow">{c.founderMessage.eyebrow}</span>
-          <h2 id="founder-message-title">{c.founderMessage.title}</h2>
-          {c.founderMessage.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <div className="founder-message-signature">
-            <span>{c.founder}</span>
-            {SITE.founders.map((founder) => (
-              <strong key={founder.name}>{founder.name}</strong>
-            ))}
+      <section className="about-hero about-hero--photo">
+        <img className="about-hero-photo" src={`${import.meta.env.BASE_URL || "/"}images/team/founders-meeting-ai.webp`} width="1536" height="1024" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+        <div className="about-orbit" aria-hidden="true" />
+        <div className="page-intro shell about-intro">
+          <span className="eyebrow">AXIROVA / {c.nav.about}</span>
+          <h1>{lang === "ar" ? "نبدأ بفهم أعمالك." : "Understand the business."}<br /><span>{lang === "ar" ? "ثم نبني لما بعدها." : "Build what comes next."}</span></h1>
+          <p>{c.aboutText}</p>
+          <div className="button-row">
+            <Link className="button" to="/contact">
+              {c.start} <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" to="/work">
+              {c.nav.work} <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
-      <Vision />
-      <Values />
+      <AboutCompany />
       <CTA />
     </>
   );

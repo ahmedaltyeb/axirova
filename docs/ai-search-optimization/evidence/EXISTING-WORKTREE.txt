@@ -1,0 +1,97 @@
+ M .env.example
+ M .gitignore
+ M eslint.config.js
+ M index.html
+ M integrations/google-apps-script/Code.gs
+ M netlify.toml
+ M package-lock.json
+ M package.json
+ M public/llms.txt
+ M public/robots.txt
+ M public/sitemap.xml
+ M scripts/generate-seo.js
+ M src/App.jsx
+ M src/components/BrandLogo.jsx
+ M src/components/ClientLogos.jsx
+ M src/components/DeferredQuoteForm.jsx
+ M src/components/Marketing.jsx
+ M src/components/ProductGallery.jsx
+ M src/components/QuoteForm.jsx
+ M src/components/SEO.jsx
+ M src/components/SiteFooter.jsx
+ M src/components/SiteLayout.jsx
+ M src/components/TechStack.jsx
+ M src/components/WhatsAppButton.jsx
+ M src/content/ar.js
+ M src/content/catalog.js
+ M src/content/en.js
+ M src/main.jsx
+ M src/pages/AboutPage.jsx
+ M src/pages/Collection.jsx
+ M src/pages/ContactPage.jsx
+ M src/pages/Home.jsx
+ M src/pages/Pricing.jsx
+ M src/styles/site.css
+ M src/utils/siteData.js
+ M src/utils/translations.js
+ M tests/render.test.js
+ M tests/renderHarness.jsx
+?? Ahmed_Eltyeb_Khalifa_Accountant_CV_DRAFT.docx
+?? api/marketing-auth.js
+?? api/marketing-pdf.js
+?? api/marketing-store.js
+?? api/marketing.js
+?? docs/ai-automation-redesign.md
+?? docs/current-architecture.md
+?? docs/digital-marketing-implementation.md
+?? docs/homepage-specification.md
+?? docs/implementation-plan.md
+?? docs/phase-c-company-contact-previews.md
+?? docs/phase-c-detail-previews.md
+?? docs/phase-c-direction02-site-previews.md
+?? docs/phase-c-homepage-preview.md
+?? docs/phase-c-logo-palette.md
+?? docs/phase-c-portfolio-previews.md
+?? docs/phase-c-reference-direction-02.md
+?? docs/phase-d-implementation.md
+?? docs/portfolio-strategy.md
+?? docs/products-architecture.md
+?? docs/proposed-sitemap.md
+?? docs/seo-strategy.md
+?? docs/services-architecture.md
+?? docs/testing-report.md
+?? docs/ui-design-system.md
+?? docs/user-journeys.md
+?? docs/ux-strategy.md
+?? docs/website-audit.md
+?? integrations/marketing/
+?? netlify/functions/marketing.mjs
+?? public/images/products/mohamina/
+?? public/images/products/pharmadesk/
+?? public/images/team/founders-meeting-ai.webp
+?? scripts/marketing-pdf-smoke.js
+?? scripts/setup-marketing-admin.js
+?? shared/marketing.js
+?? src/assets/icons/axirova-logo-lime-dark.svg
+?? src/assets/icons/axirova-logo-lime-light.svg
+?? src/assets/icons/axirova-wordmark-navy.svg
+?? src/assets/icons/axirova-wordmark-white.svg
+?? src/components/AboutCompany.jsx
+?? src/components/AutomationService.jsx
+?? src/components/InterfaceViewer.jsx
+?? src/components/digital-marketing/
+?? src/content/automation.js
+?? src/content/digitalMarketing.js
+?? src/content/serviceDetails.js
+?? src/pages/DigitalMarketing.jsx
+?? src/pages/MarketingAdmin.jsx
+?? src/pages/MarketingQuote.jsx
+?? src/pages/RedesignedHome.jsx
+?? src/styles/about-company.css
+?? src/styles/automation.css
+?? src/styles/enquiry.css
+?? src/styles/home-reference.css
+?? src/styles/pricing.css
+?? src/styles/redesign.css
+?? tests/helpers/
+?? tests/marketing.test.js

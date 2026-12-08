@@ -1,46 +1,15 @@
-import { writeFileSync } from "node:fs";
-import {
-  services,
-  products,
-  industries,
-  work,
-  insights,
-} from "../src/content/catalog.js";
-const origin = (process.env.VITE_SITE_URL || "https://axirova.ae").replace(
-  /\/$/,
-  "",
-);
-const paths = [
-  "/",
-  "/services",
-  "/products",
-  "/industries",
-  "/work",
-  "/insights",
-  "/pricing",
-  "/about",
-  "/contact",
-  "/request-demo",
-  "/calculator",
-  "/privacy",
-  "/terms",
-];
-for (const [base, items] of Object.entries({
-  services,
-  products,
-  industries,
-  work,
-  insights,
-}))
-  for (const item of items)
-    if (!item.placeholder) paths.push(`/${base}/${item.slug}`);
-const escape = (s) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-writeFileSync(
-  "public/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `\n  <url><loc>${escape(origin + path)}</loc></url>`).join("")}\n</urlset>\n`,
-);
-writeFileSync(
-  "public/robots.txt",
-  `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`,
-);
+import { writeFileSync } from 'node:fs';
+import { COMPANY, languagePath } from '../src/utils/company.js';
+import { indexablePaths } from './search-routes.js';
+import { services, products, work } from '../src/content/catalog.js';
+const origin = (process.env.VITE_SITE_URL || COMPANY.origin).replace(/\/$/, '');
+const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const urls = indexablePaths.flatMap(path => ['en', 'ar'].map(lang => {
+ const alternatives = ['en', 'ar', 'x-default'].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${escape(origin + languagePath(path, l === 'ar' ? 'ar' : 'en'))}"/>`).join('');
+ return `<url><loc>${escape(origin + languagePath(path, lang))}</loc>${alternatives}</url>`;
+}));
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+// Preserve current public access and private exclusions; do not override training policy.
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /ar/admin/\nSitemap: ${origin}/sitemap.xml\n`);
+const list = (items, base) => items.filter(i => !i.placeholder && i.slug !== 'digital-marketing-seo').map(i => `- [${i.title.en} / ${i.title.ar}](${origin}/${base}/${i.slug}): ${i.desc?.en || ''}`).join('\n');
+writeFileSync('public/llms.txt', `# ${COMPANY.name}\n\n> ${COMPANY.tagline} Software development, AI integration, business automation and quality assurance for businesses.\n\n## Company\n\nWebsite: ${origin}\nLocation: ${COMPANY.district}, ${COMPANY.locality}, United Arab Emirates\nEmail: ${COMPANY.email}\nPhone: ${COMPANY.phone}\n\n## Services\n\n${list(services, 'services')}\n- [Digital Marketing & SEO](${origin}/services/digital-marketing)\n\n## Products and solutions\n\n${list(products, 'products')}\n\nProduct entries distinguish actual interface captures and concept illustrations. Commercial availability and scope are confirmed on enquiry. PharmaDesk is a locally installed desktop application running on localhost; it is separate from Pharmexa.\n\n## Projects and software showcases\n\n${list(work, 'work')}\n\nShowcases and project stages are not claims of customer outcomes. Placeholder insights are not published articles.\n\n## Company and contact\n\n- [About AXIROVA](${origin}/about)\n- [Contact](${origin}/contact)\n- [Services](${origin}/services)\n- [Products](${origin}/products)\n- [Our Work](${origin}/work)\n\n## Languages\n\nEnglish uses the existing root URLs. Arabic equivalents are under /ar/.\n- [English home](${origin}/)\n- [Arabic home](${origin}/ar/)\n- [Arabic services](${origin}/ar/services)\n- [Arabic products](${origin}/ar/products)\n- [Arabic work](${origin}/ar/work)\n- [Arabic contact](${origin}/ar/contact)\n\n## Confirmed social profiles\n\n${Object.entries(COMPANY.social).map(([name,url]) => `- [${name}](${url})`).join('\n')}\n`);

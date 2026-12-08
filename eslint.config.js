@@ -32,6 +32,6 @@ export default [
     },
   },
   {
-    ignores: ['dist/**', 'assets/**', 'node_modules/**'],
+    ignores: ['dist/**', 'assets/**', 'node_modules/**', '.local/**'],
   },
 ];

@@ -1,5 +1,6 @@
+import { serviceDetails } from "./serviceDetails.js";
 const pair = (en, ar) => ({ en, ar });
-export const services = [
+const legacyServices = [
   [
     "custom-software",
     "Custom software",
@@ -77,6 +78,12 @@ export const services = [
   group,
   features: pair(fe, fa),
 }));
+export const services = [...serviceDetails.map(detail => ({
+  slug: detail.slug, title: detail.title, desc: detail.tagline,
+  group: detail.slug.startsWith('ai-') ? 'Automate' : detail.slug === 'digital-transformation' ? 'Grow' : 'Build',
+  features: {en: detail.deliverables.map(d => d.title.en), ar: detail.deliverables.map(d => d.title.ar)},
+  detail,
+})), legacyServices.find(s => s.slug === 'digital-marketing-seo')];
 const productArtwork = {
   pharmexa: pair(
     "Concept illustration of a pharmacy checkout terminal with medicine cartons.",
@@ -218,6 +225,42 @@ const udriveGallery = [
   previewHeight,
 }));
 
+const mohaminaImage = {
+  actual: true,
+  src: pair("images/products/mohamina/homepage-en.webp", "images/products/mohamina/homepage-ar.webp"),
+  alt: pair("Smart Lawyer public website at mohamina.ae, English homepage.", "الصفحة الرئيسية العربية لموقع المحامي الذكي mohamina.ae."),
+  caption: pair("Original public website capture · Smart Lawyer / Mohamina", "لقطة أصلية من الموقع العام · المحامي الذكي / محامينا"),
+  width: 1440, height: 810,
+};
+const mohaminaGallery = ["ar", "en"].map(language => ({
+  title: pair(language === "ar" ? "Arabic website" : "English website", language === "ar" ? "الموقع بالعربية" : "الموقع بالإنجليزية"),
+  src: `images/products/mohamina/full-page-${language}.webp`,
+  preview: `images/products/mohamina/homepage-${language}.webp`,
+  alt: pair(`Smart Lawyer ${language === "ar" ? "Arabic" : "English"} public website capture.`, `لقطة الموقع العام للمحامي الذكي ${language === "ar" ? "بالعربية" : "بالإنجليزية"}.`),
+  width: 960, height: language === "ar" ? 7546 : 7659,
+  previewWidth: 1440, previewHeight: 810,
+}));
+const pharmadeskImage = {
+  actual: true,
+  src: "images/products/pharmadesk/dashboard.webp",
+  alt: pair("PharmaDesk Arabic dashboard with illustrative demo data.", "لوحة تحكم فارما ديسك بالعربية ببيانات تجريبية للعرض."),
+  width: 1440,
+  height: 900,
+  caption: pair("Actual Arabic application interface · illustrative demo data", "واجهة فعلية بالعربية · بيانات تجريبية للعرض"),
+};
+const pharmadeskGallery = [
+  ["dashboard", "Dashboard", "لوحة التحكم"],
+  ["pos", "Point of sale", "نقطة البيع"],
+  ["medicines", "Medicine catalog", "قائمة الأدوية"],
+  ["inventory", "Inventory & expiry", "المخزون والصلاحية"],
+  ["reports", "Reports", "التقارير"],
+].map(([screen, en, ar]) => ({
+  title: pair(en, ar),
+  src: `images/products/pharmadesk/${screen}.png`,
+  preview: `images/products/pharmadesk/${screen}.webp`,
+  alt: pair(`PharmaDesk ${en.toLowerCase()} screenshot in Arabic with demo data.`, `لقطة من فارما ديسك: ${ar}، بالعربية وبيانات تجريبية.`),
+  width: 1440, height: 900, previewWidth: 1440, previewHeight: 900,
+}));
 export const products = [
   [
     "pharmexa",
@@ -241,11 +284,11 @@ export const products = [
     "pharmaxpsm",
     "PharmaDesk",
     "فارما ديسك",
-    "Pharmacy management",
-    "إدارة الصيدليات",
+    "A locally installed desktop application for pharmacies, running on localhost, with an Arabic dashboard, point of sale, medicine catalog, inventory and reports.",
+    "تطبيق سطح مكتب للصيدليات يُثبّت محلياً ويعمل على localhost، مع لوحة متابعة ونقطة بيع وقائمة أدوية ومخزون وتقارير بالعربية.",
     "pharmacy",
-    ["Inventory coordination", "Branch workflows", "Reporting"],
-    ["تنسيق المخزون", "عمليات الفروع", "التقارير"],
+    ["Point of sale & shifts", "Medicines, stock & expiry", "Dashboard & reporting"],
+    ["نقطة البيع والورديات", "الأدوية والمخزون والصلاحية", "لوحة المتابعة والتقارير"],
   ],
   [
     "udrive",
@@ -279,11 +322,11 @@ export const products = [
     "mohamina",
     "Mohamina",
     "محامينا",
-    "Legal-tech SaaS",
-    "منصة تقنية قانونية",
+    "A web SaaS for law firms, including a typing-center module, built with Django and Next.js. Part of the Smart Lawyer legal technology ecosystem.",
+    "منصة SaaS عبر الويب لمكاتب المحاماة، تشمل وحدة لمراكز الطباعة، مبنية بـ Django وNext.js ضمن منظومة المحامي الذكي التقنية القانونية.",
     "legal",
-    ["Matter organization", "Document workflows", "Team coordination"],
-    ["تنظيم الملفات", "مسارات المستندات", "تنسيق الفريق"],
+    ["Sira AI-assisted intake", "Legal document workflows & review", "Four connected workspaces"],
+    ["استقبال البيانات بمساعدة سِيرا", "مسارات المستندات القانونية والمراجعة", "أربع مساحات عمل مترابطة"],
   ],
   [
     "axirova-fleet",
@@ -312,12 +355,16 @@ export const products = [
   industry,
   features: pair(fe, fa),
   image:
-    slug === "pharmexa"
+    slug === "mohamina" ? mohaminaImage : slug === "pharmexa"
       ? pharmexaImage
       : slug === "udrive"
         ? udriveImage
-        : { src: `images/products/${slug}.jpg`, alt: productArtwork[slug] },
+        : slug === "pharmaxpsm"
+          ? pharmadeskImage
+          : { src: `images/products/${slug}.jpg`, alt: productArtwork[slug] },
+  ...(slug === "mohamina" ? { gallery: mohaminaGallery, galleryCaption: mohaminaImage.caption, website: pair("https://mohamina.ae/en/", "https://mohamina.ae/") } : {}),
   ...(slug === "pharmexa" ? { gallery: pharmexaGallery } : {}),
+  ...(slug === "pharmaxpsm" ? { gallery: pharmadeskGallery, galleryCaption: pair("Original Arabic screenshots · demo data. Open a preview for the full capture.", "لقطات أصلية بالعربية · بيانات تجريبية. افتح المعاينة لعرض اللقطة كاملة.") } : {}),
   ...(slug === "udrive"
     ? { gallery: udriveGallery, galleryCaption: udriveGalleryCaption }
     : {}),
@@ -372,11 +419,18 @@ export const industries = [
 }));
 export const work = [
   [
+    "pharmadesk-workspace",
+    "PharmaDesk · Pharmacy desktop application",
+    "فارما ديسك · تطبيق سطح مكتب للصيدليات",
+    "A locally installed desktop application running on localhost. Explore its Arabic dashboard, point of sale, medicine catalog, inventory and reports through actual screenshots with demo data.",
+    "تطبيق سطح مكتب يُثبّت محلياً ويعمل على localhost. استكشف لوحة التحكم ونقطة البيع وقائمة الأدوية والمخزون والتقارير بالعربية من خلال لقطات فعلية ببيانات تجريبية.",
+  ],
+  [
     "pharmacy-operations",
-    "A connected pharmacy workflow",
-    "مسار صيدلية مترابط",
-    "From separate stock and sales records to a shared operational view.",
-    "من سجلات مخزون ومبيعات منفصلة إلى رؤية تشغيلية مشتركة.",
+    "Pharmexa · Pharmacy management system",
+    "فارمكسا · نظام إدارة الصيدليات",
+    "A ready product showcase covering pharmacy sales, inventory, purchasing and reports, with Arabic and English interfaces.",
+    "عرض لمنتج جاهز يشمل مبيعات الصيدلية والمخزون والمشتريات والتقارير، بواجهات عربية وإنجليزية.",
   ],
   [
     "rental-workspace",
@@ -396,7 +450,21 @@ export const work = [
   slug,
   title: pair(en, ar),
   desc: pair(de, da),
-  placeholder: slug !== "rental-workspace",
+  placeholder: !["rental-workspace", "pharmacy-operations", "pharmadesk-workspace"].includes(slug),
+  ...(slug === "pharmadesk-workspace" ? {
+    showcase: true,
+    image: pharmadeskImage,
+    gallery: pharmadeskGallery,
+    galleryCaption: products.find(p => p.slug === "pharmaxpsm").galleryCaption,
+    productSlug: "pharmaxpsm",
+  } : {}),
+  ...(slug === "pharmacy-operations" ? {
+    showcase: true,
+    image: products.find(p => p.slug === "pharmexa").image,
+    gallery: products.find(p => p.slug === "pharmexa").gallery,
+    galleryCaption: products.find(p => p.slug === "pharmexa").galleryCaption,
+    productSlug: "pharmexa",
+  } : {}),
   ...(slug === "rental-workspace"
     ? {
         showcase: true,
@@ -407,6 +475,19 @@ export const work = [
       }
     : {}),
 }));
+const mobileProjects = [
+  ["smart-lawyer", "Smart Lawyer", "المحامي الذكي", "SL", "Mobile app · ongoing development", "تطبيق جوال · قيد التطوير", "An Arabic AI legal assistant built in Flutter, using a custom RAG pipeline and Claude API for legal document drafting. The current work includes a UI redesign and Sira, a guided case assistant. The iOS app has been submitted for review.", "مساعد قانوني عربي بالذكاء الاصطناعي، مبني بـ Flutter مع مسار RAG مخصص وواجهة Claude لصياغة المستندات القانونية. يشمل العمل الحالي تحديث الواجهة وإضافة سِيرا لتوجيه المستخدم في قضيته. تم تقديم إصدار iOS للمراجعة.", "Flutter · RAG · Claude API"],
+  ["hajn-al-khaleej", "Hajn Al Khaleej", "هجن الخليج", "HK", "Marketplace · ongoing development", "سوق إلكتروني · تطوير مستمر", "A camel marketplace for the GCC, built with Flutter and Laravel. The project includes CTO leadership and development of a Camel Tourism & Experiences section.", "سوق للإبل في دول الخليج، مبني بـ Flutter وLaravel. يشمل دور المشروع القيادة التقنية وتطوير قسم سياحة الإبل والتجارب.", "Flutter · Laravel"],
+  ["baytak", "Baytak", "بيتك", "B", "Prototype", "نموذج أولي", "A home-services app prototype exploring AI-assisted appliance fault diagnosis from live video.", "نموذج أولي لتطبيق خدمات منزلية يستكشف تشخيص أعطال الأجهزة بمساعدة الذكاء الاصطناعي من الفيديو المباشر.", "Flutter · Django REST · PostgreSQL · Redis · Celery · OpenAI Vision"],
+  ["parkme", "ParkMe", "بارك مي", "PM", "MVP complete · V2 in development", "اكتمل MVP · الإصدار الثاني قيد التطوير", "A valet and car-services app with a completed MVP and V2 in development. AI-assisted mechanical fault diagnosis is planned for V3, rather than part of the current release.", "تطبيق لخدمات صف السيارات وخدمات المركبات، مع اكتمال MVP وتطوير الإصدار الثاني. تشخيص الأعطال الميكانيكية بالذكاء الاصطناعي مخطط للإصدار الثالث وليس ضمن الإصدار الحالي.", "Mobile application"],
+  ["souqview", "SouqView", "سوق فيو", "SV", "Project overview", "نبذة عن المشروع", "A stock-trading simulator combining AI and game features. A simulation experience, rather than a live brokerage service.", "محاكي لتداول الأسهم يجمع الذكاء الاصطناعي وعناصر الألعاب. تجربة محاكاة وليست خدمة وساطة للتداول الفعلي.", "AI · Simulation · Gamification"],
+  ["hush-uae", "HUSH UAE", "هَش الإمارات", "H", "App concept · booking website built", "التطبيق فكرة · موقع الحجز منفذ", "A gaming and escape-room app concept for Al Ain, with a proposed loyalty system. The booking website has been built; the mobile app remains a concept.", "تصور لتطبيق ألعاب وغرف هروب في العين، مع نظام ولاء مقترح. تم تنفيذ موقع الحجز، بينما يظل تطبيق الجوال في مرحلة الفكرة.", "Booking website · Mobile app concept"],
+];
+work.push(...mobileProjects.map(([slug, en, ar, monogram, statusEn, statusAr, descEn, descAr, technology]) => ({
+  slug, title: pair(en, ar), desc: pair(descEn, descAr),
+  mobileApp: true, placeholder: false, monogram,
+  status: pair(statusEn, statusAr), technology,
+})));
 export const insights = [
   [
     "before-you-build",
