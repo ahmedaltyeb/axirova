@@ -1,0 +1,7 @@
+{
+  "name": "axirova-ai-search-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Isolated developer audit tooling; never imported by the website.",
+  "dependencies": { "openaeo-audit": "1.6.4" }
+}

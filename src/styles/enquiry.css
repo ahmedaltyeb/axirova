@@ -1,0 +1,44 @@
+.site-shell .contact-page-intro{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#1a5480 0,transparent 55%),#081c30;padding-block:36px 64px}
+.contact-page-intro:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#75caff09 1px,transparent 1px),linear-gradient(90deg,#75caff09 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.site-shell .contact-page-intro h1{max-width:900px;font-size:clamp(36px,5.3vw,68px);line-height:1.15;letter-spacing:-.045em}
+.enquiry-hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.enquiry-hero-tags span{border:1px solid #80caff40;background:#ffffff08;border-radius:24px;padding:9px 16px;font-size:13px;color:#daeeff}
+.site-shell .contact-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:56px 100px}
+.site-shell .contact-grid .form-card{padding:36px;border:1px solid var(--border);border-radius:28px;background:var(--bg2);box-shadow:0 20px 70px #051b3010;min-width:0}
+.site-shell .form-card>h2{font-size:30px;letter-spacing:-.03em;margin-block:12px 24px}
+.site-shell .contact-intents{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:6px;border:1px solid var(--border);border-radius:16px;margin-bottom:24px}
+.site-shell .contact-intents a{flex:1;text-align:center;padding:12px 10px;border-radius:11px;font-size:13px;color:var(--muted);text-decoration:none;white-space:normal}
+.site-shell .contact-intents a[aria-current=page]{background:var(--blue);color:white;box-shadow:0 3px 10px #0001}
+.quote-form .enquiry-group{border:0;padding:0;margin:24px 0 30px;min-width:0}
+.quote-form .enquiry-group legend{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650;color:var(--text);margin-bottom:22px;padding:0;float:none;width:100%}
+.enquiry-group legend>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:10px;color:var(--blue2);font-size:12px;background:var(--bg)}
+.site-shell .quote-form .form-grid{gap:20px}
+.site-shell .quote-form .field{min-width:0;gap:9px}
+.site-shell .quote-form .field label{font-size:13px;font-weight:600;color:var(--text)}
+.site-shell .quote-form .field :is(input,select,textarea){min-height:52px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:12px;padding:14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.site-shell .quote-form .field textarea{line-height:1.6;min-height:130px}
+.site-shell .quote-form .field input::placeholder,.site-shell .quote-form .field textarea::placeholder{color:var(--muted);opacity:.85}
+.site-shell .quote-form .field :is(input,select,textarea):focus{outline:2px solid var(--blue2);outline-offset:2px}
+.site-shell .quote-form .field [aria-invalid=true]{border-color:#d65870}
+.site-shell .quote-form .form-note{color:var(--muted);font-size:13px;line-height:1.7}
+.site-shell .quote-form .consent{gap:12px;line-height:1.7;font-size:12px;align-items:flex-start}
+.site-shell .quote-form .consent input{width:18px;height:18px;flex:none;margin-top:2px}
+.site-shell .quote-form>.button{min-height:56px;justify-content:space-between;padding-inline:24px;border-radius:14px}
+.site-shell .quote-form>.button:disabled{opacity:.65;cursor:wait}
+.site-shell .quote-form .success{padding:16px;background:var(--bg);border:1px solid var(--border);border-radius:12px}
+.enquiry-next{background:linear-gradient(145deg,#102e4b,#081c30);color:#eef7ff;border:1px solid #315675;border-radius:26px;padding:30px;margin-bottom:36px}
+.site-shell .enquiry-next h2{color:#eef7ff;font-size:clamp(24px,2.4vw,33px);line-height:1.3;margin-block:15px 28px}
+.enquiry-next .section-label{color:#69caff}
+.enquiry-next ol{list-style:none;padding:0;margin:0;display:grid;gap:24px}
+.enquiry-next li{display:flex;gap:16px;align-items:flex-start}
+.enquiry-next li>span{font-size:13px;color:#69caff;padding-top:4px}
+.enquiry-next h3{font-size:16px;margin:0 0 6px;color:#fff}
+.site-shell .enquiry-next li p{color:#bfcee0;font-size:14px;line-height:1.7;margin:0}
+.site-shell .enquiry-aside>a{font-size:17px;padding:14px 18px;border:1px solid var(--border);border-radius:14px;background:var(--bg2);width:100%;overflow-wrap:anywhere}
+.site-shell .contact-grid .enquiry-aside>a{color:var(--text)}
+.site-shell .final-quote{gap:60px;align-items:start}
+.site-shell .final-quote .quote-form{border-radius:26px;padding:32px;background:var(--bg2);box-shadow:0 16px 60px #051b3010}
+[dir=rtl] .contact-page-intro h1{letter-spacing:0;line-height:1.4}
+@media(max-width:900px){.site-shell .contact-grid{grid-template-columns:1fr;gap:32px}.site-shell .final-quote{grid-template-columns:1fr;gap:28px}.enquiry-aside{min-width:0}}
+@media(max-width:600px){.site-shell .contact-page-intro{padding-block:20px 36px}.site-shell .contact-grid{padding-block:28px 90px}.site-shell .contact-grid .form-card,.site-shell .final-quote .quote-form{padding:24px 18px;border-radius:20px}.site-shell .quote-form .form-grid{grid-template-columns:1fr;gap:18px}.site-shell .form-card>h2{font-size:25px}.enquiry-hero-tags span{font-size:11px;padding:8px 12px}.enquiry-next{padding:24px}.site-shell .contact-intents a{font-size:12px;padding:11px 6px}.quote-form .enquiry-group legend{font-size:16px}.site-shell .quote-form>.button{min-height:54px}}
+@media(max-width:360px){.site-shell .site-header .brand-logo img{max-width:128px;height:auto}.site-shell .nav-row>a:first-child{min-width:0}.site-shell .nav-row{gap:8px}.site-shell .nav-actions{gap:8px}}

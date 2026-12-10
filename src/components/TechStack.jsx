@@ -22,7 +22,7 @@ export default function TechStack() {
       nodes = TECH_NODES.map(n => ({ ...n, px: n.x * W, py: n.y * H, r: n.r || 18, ox: n.x * W, oy: n.y * H }));
     };
     resize();
-    window.addEventListener('resize', () => { resize(); });
+    window.addEventListener('resize', resize);
 
     const draw = () => {
       ctx.clearRect(0, 0, W, H); t += .005;
@@ -51,7 +51,7 @@ export default function TechStack() {
         ctx.fillStyle = col + (n.core ? '28' : '1a'); ctx.strokeStyle = col + (n.core ? 'ee' : '88');
         ctx.lineWidth = n.core ? 2 : 1.2; ctx.fill(); ctx.stroke();
         ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#f0f4ff';
-        ctx.font = `${n.core ? 600 : 500} ${n.core ? 12 : 11}px DM Sans,sans-serif`;
+        ctx.font = `${n.core ? 600 : 500} ${n.core ? 12 : 11}px Inter,sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         if (n.lbl.includes('\n')) { const [a, b] = n.lbl.split('\n'); ctx.fillText(a, n.px, n.py - 7); ctx.fillText(b, n.px, n.py + 7); }
         else ctx.fillText(n.lbl, n.px, n.py);

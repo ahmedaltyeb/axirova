@@ -1,55 +1,34 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
+import { languagePath } from '../utils/company';
 import { translations } from '../utils/translations';
-
 const LanguageContext = createContext(null);
 
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(
-    () => localStorage.getItem('axirova-lang') || 'en'
-  );
-
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-  const setLang = (l) => {
-    setLangState(l);
-    localStorage.setItem('axirova-lang', l);
+export function LanguageProvider({ children, initialLang }) {
+  // URL is authoritative. Storage must not replace the language of an indexed URL.
+  // The storage fallback exists only for standalone render/test consumers.
+  const lang = initialLang || (typeof localStorage !== 'undefined' && localStorage.getItem('axirova-lang') === 'ar' ? 'ar' : 'en');
+  const setLang = (next) => {
+    if (next !== 'en' && next !== 'ar') return;
+    const hashRouter = import.meta.env?.VITE_GH_PAGES === 'true';
+    if (hashRouter) { const u = new URL(location.hash.slice(1) || '/', location.origin); location.hash = languagePath(u.pathname, next) + u.search + u.hash; location.reload(); }
+    else location.assign(languagePath(location.pathname, next) + location.search + location.hash);
   };
-
-  /* Sync html attributes so CSS [dir="rtl"] selectors fire immediately */
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
   useEffect(() => {
     document.documentElement.setAttribute('dir', dir);
     document.documentElement.setAttribute('lang', lang);
+    try { localStorage.setItem('axirova-lang', lang); } catch { /* Storage may be unavailable. */ }
   }, [lang, dir]);
-
-  /**
-   * t('nav.about') — dot-path lookup in translations[lang], fallback to EN.
-   */
   const t = (path) => {
     const keys = path.split('.');
-    const res = keys.reduce((o, k) => o?.[k], translations[lang]);
-    if (res !== undefined) return res;
-    return keys.reduce((o, k) => o?.[k], translations.en) ?? path;
+    return keys.reduce((o, k) => o?.[k], translations[lang]) ?? keys.reduce((o, k) => o?.[k], translations.en) ?? path;
   };
-
-  /**
-   * pick({ en: '...', ar: '...' }) — resolves bilingual siteData fields.
-   * Also safe to call with a plain string (returns it unchanged).
-   */
   const pick = (field) => {
     if (field == null) return '';
-    if (typeof field === 'object' && ('en' in field || 'ar' in field)) {
-      return field[lang] ?? field.en ?? '';
-    }
-    return field;
+    return typeof field === 'object' && ('en' in field || 'ar' in field) ? field[lang] ?? field.en ?? '' : field;
   };
-
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, dir, t, pick }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ lang, setLang, dir, t, pick }}>{children}</LanguageContext.Provider>;
 }
-
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error('useLanguage must be used inside <LanguageProvider>');

@@ -1,3 +1,9 @@
 node_modules/
+.netlify/
 dist/
 .env
+.env.*
+!.env.example
+.local/
+tmp/
+output/

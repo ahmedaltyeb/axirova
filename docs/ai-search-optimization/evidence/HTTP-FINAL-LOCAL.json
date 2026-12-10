@@ -1,0 +1,552 @@
+{
+  "scope": "Local static server only; no production hosting change.",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "htmlBytes": 45419
+    },
+    {
+      "path": "/ar/",
+      "status": 200,
+      "htmlBytes": 49770
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "htmlBytes": 31379
+    },
+    {
+      "path": "/ar/services",
+      "status": 200,
+      "htmlBytes": 33467
+    },
+    {
+      "path": "/ar/services/digital-marketing",
+      "status": 200,
+      "htmlBytes": 45483
+    },
+    {
+      "path": "/services/digital-marketing",
+      "status": 200,
+      "htmlBytes": 40280
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "htmlBytes": 29378
+    },
+    {
+      "path": "/industries",
+      "status": 200,
+      "htmlBytes": 26224
+    },
+    {
+      "path": "/ar/products",
+      "status": 200,
+      "htmlBytes": 31468
+    },
+    {
+      "path": "/ar/industries",
+      "status": 200,
+      "htmlBytes": 27601
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "htmlBytes": 30498
+    },
+    {
+      "path": "/ar/work",
+      "status": 200,
+      "htmlBytes": 33263
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "htmlBytes": 25258
+    },
+    {
+      "path": "/ar/insights",
+      "status": 200,
+      "htmlBytes": 26682
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "htmlBytes": 42261
+    },
+    {
+      "path": "/ar/pricing",
+      "status": 200,
+      "htmlBytes": 48004
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "htmlBytes": 31055
+    },
+    {
+      "path": "/ar/about",
+      "status": 200,
+      "htmlBytes": 33172
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "htmlBytes": 29272
+    },
+    {
+      "path": "/ar/contact",
+      "status": 200,
+      "htmlBytes": 31475
+    },
+    {
+      "path": "/services/ai-solutions-integration",
+      "status": 200,
+      "htmlBytes": 29364
+    },
+    {
+      "path": "/services/ai-automation",
+      "status": 200,
+      "htmlBytes": 64186
+    },
+    {
+      "path": "/ar/services/ai-solutions-integration",
+      "status": 200,
+      "htmlBytes": 31941
+    },
+    {
+      "path": "/ar/services/ai-automation",
+      "status": 200,
+      "htmlBytes": 70881
+    },
+    {
+      "path": "/services/custom-software",
+      "status": 200,
+      "htmlBytes": 29156
+    },
+    {
+      "path": "/ar/services/custom-software",
+      "status": 200,
+      "htmlBytes": 31483
+    },
+    {
+      "path": "/services/saas-product-development",
+      "status": 200,
+      "htmlBytes": 28992
+    },
+    {
+      "path": "/ar/services/saas-product-development",
+      "status": 200,
+      "htmlBytes": 31254
+    },
+    {
+      "path": "/services/erp-pos-systems",
+      "status": 200,
+      "htmlBytes": 29534
+    },
+    {
+      "path": "/ar/services/erp-pos-systems",
+      "status": 200,
+      "htmlBytes": 32008
+    },
+    {
+      "path": "/services/web-design-ui-ux",
+      "status": 200,
+      "htmlBytes": 29150
+    },
+    {
+      "path": "/ar/services/web-design-ui-ux",
+      "status": 200,
+      "htmlBytes": 31455
+    },
+    {
+      "path": "/services/api-backend-development",
+      "status": 200,
+      "htmlBytes": 29127
+    },
+    {
+      "path": "/ar/services/api-backend-development",
+      "status": 200,
+      "htmlBytes": 31676
+    },
+    {
+      "path": "/services/quality-assurance-testing",
+      "status": 200,
+      "htmlBytes": 29368
+    },
+    {
+      "path": "/ar/services/quality-assurance-testing",
+      "status": 200,
+      "htmlBytes": 31919
+    },
+    {
+      "path": "/services/digital-transformation",
+      "status": 200,
+      "htmlBytes": 29073
+    },
+    {
+      "path": "/ar/services/digital-transformation",
+      "status": 200,
+      "htmlBytes": 31182
+    },
+    {
+      "path": "/products/pharmexa",
+      "status": 200,
+      "htmlBytes": 28975
+    },
+    {
+      "path": "/ar/products/pharmexa",
+      "status": 200,
+      "htmlBytes": 31440
+    },
+    {
+      "path": "/products/pharmaxpsm",
+      "status": 200,
+      "htmlBytes": 28749
+    },
+    {
+      "path": "/products/udrive",
+      "status": 200,
+      "htmlBytes": 28146
+    },
+    {
+      "path": "/ar/products/pharmaxpsm",
+      "status": 200,
+      "htmlBytes": 30921
+    },
+    {
+      "path": "/ar/products/udrive",
+      "status": 200,
+      "htmlBytes": 30166
+    },
+    {
+      "path": "/products/solarerp",
+      "status": 200,
+      "htmlBytes": 26148
+    },
+    {
+      "path": "/ar/products/solarerp",
+      "status": 200,
+      "htmlBytes": 27780
+    },
+    {
+      "path": "/products/mohamina",
+      "status": 200,
+      "htmlBytes": 28603
+    },
+    {
+      "path": "/ar/products/mohamina",
+      "status": 200,
+      "htmlBytes": 30910
+    },
+    {
+      "path": "/products/axirova-fleet",
+      "status": 200,
+      "htmlBytes": 26270
+    },
+    {
+      "path": "/ar/products/axirova-fleet",
+      "status": 200,
+      "htmlBytes": 27835
+    },
+    {
+      "path": "/products/axirova-os",
+      "status": 200,
+      "htmlBytes": 26236
+    },
+    {
+      "path": "/ar/products/axirova-os",
+      "status": 200,
+      "htmlBytes": 27776
+    },
+    {
+      "path": "/industries/pharmacy",
+      "status": 200,
+      "htmlBytes": 26465
+    },
+    {
+      "path": "/ar/industries/pharmacy",
+      "status": 200,
+      "htmlBytes": 28082
+    },
+    {
+      "path": "/industries/car-rental",
+      "status": 200,
+      "htmlBytes": 25750
+    },
+    {
+      "path": "/ar/industries/car-rental",
+      "status": 200,
+      "htmlBytes": 27217
+    },
+    {
+      "path": "/industries/solar-field-services",
+      "status": 200,
+      "htmlBytes": 25793
+    },
+    {
+      "path": "/ar/industries/solar-field-services",
+      "status": 200,
+      "htmlBytes": 27405
+    },
+    {
+      "path": "/industries/legal",
+      "status": 200,
+      "htmlBytes": 25692
+    },
+    {
+      "path": "/ar/industries/legal",
+      "status": 200,
+      "htmlBytes": 27292
+    },
+    {
+      "path": "/industries/logistics-fleet",
+      "status": 200,
+      "htmlBytes": 25774
+    },
+    {
+      "path": "/ar/industries/logistics-fleet",
+      "status": 200,
+      "htmlBytes": 27272
+    },
+    {
+      "path": "/industries/retail",
+      "status": 200,
+      "htmlBytes": 25526
+    },
+    {
+      "path": "/ar/industries/retail",
+      "status": 200,
+      "htmlBytes": 26894
+    },
+    {
+      "path": "/work/pharmadesk-workspace",
+      "status": 200,
+      "htmlBytes": 28174
+    },
+    {
+      "path": "/ar/work/pharmadesk-workspace",
+      "status": 200,
+      "htmlBytes": 30504
+    },
+    {
+      "path": "/work/pharmacy-operations",
+      "status": 200,
+      "htmlBytes": 27750
+    },
+    {
+      "path": "/ar/work/pharmacy-operations",
+      "status": 200,
+      "htmlBytes": 29684
+    },
+    {
+      "path": "/work/rental-workspace",
+      "status": 200,
+      "htmlBytes": 27594
+    },
+    {
+      "path": "/ar/work/rental-workspace",
+      "status": 200,
+      "htmlBytes": 29608
+    },
+    {
+      "path": "/work/smart-lawyer",
+      "status": 200,
+      "htmlBytes": 26478
+    },
+    {
+      "path": "/ar/work/smart-lawyer",
+      "status": 200,
+      "htmlBytes": 28515
+    },
+    {
+      "path": "/work/hajn-al-khaleej",
+      "status": 200,
+      "htmlBytes": 26162
+    },
+    {
+      "path": "/ar/work/hajn-al-khaleej",
+      "status": 200,
+      "htmlBytes": 27648
+    },
+    {
+      "path": "/work/baytak",
+      "status": 200,
+      "htmlBytes": 25631
+    },
+    {
+      "path": "/ar/work/baytak",
+      "status": 200,
+      "htmlBytes": 27382
+    },
+    {
+      "path": "/work/parkme",
+      "status": 200,
+      "htmlBytes": 26011
+    },
+    {
+      "path": "/ar/work/parkme",
+      "status": 200,
+      "htmlBytes": 28055
+    },
+    {
+      "path": "/work/souqview",
+      "status": 200,
+      "htmlBytes": 25780
+    },
+    {
+      "path": "/ar/work/souqview",
+      "status": 200,
+      "htmlBytes": 27437
+    },
+    {
+      "path": "/work/hush-uae",
+      "status": 200,
+      "htmlBytes": 25974
+    },
+    {
+      "path": "/ar/work/hush-uae",
+      "status": 200,
+      "htmlBytes": 27700
+    },
+    {
+      "path": "/services/digital-marketing/quote",
+      "status": 200,
+      "htmlBytes": 27883
+    },
+    {
+      "path": "/ar/services/digital-marketing/quote",
+      "status": 200,
+      "htmlBytes": 29715
+    },
+    {
+      "path": "/ar/admin/digital-marketing",
+      "status": 200,
+      "htmlBytes": 25424
+    },
+    {
+      "path": "/admin/digital-marketing",
+      "status": 200,
+      "htmlBytes": 24133
+    },
+    {
+      "path": "/calculator",
+      "status": 200,
+      "htmlBytes": 25352
+    },
+    {
+      "path": "/ar/calculator",
+      "status": 200,
+      "htmlBytes": 26897
+    },
+    {
+      "path": "/ar/request-demo",
+      "status": 200,
+      "htmlBytes": 30275
+    },
+    {
+      "path": "/request-demo",
+      "status": 200,
+      "htmlBytes": 28326
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "htmlBytes": 24377
+    },
+    {
+      "path": "/ar/privacy",
+      "status": 200,
+      "htmlBytes": 25916
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "htmlBytes": 23999
+    },
+    {
+      "path": "/ar/terms",
+      "status": 200,
+      "htmlBytes": 25407
+    },
+    {
+      "path": "/work/field-service",
+      "status": 200,
+      "htmlBytes": 25111
+    },
+    {
+      "path": "/ar/work/field-service",
+      "status": 200,
+      "htmlBytes": 26490
+    },
+    {
+      "path": "/insights/before-you-build",
+      "status": 200,
+      "htmlBytes": 25652
+    },
+    {
+      "path": "/ar/insights/before-you-build",
+      "status": 200,
+      "htmlBytes": 27277
+    },
+    {
+      "path": "/insights/automation-with-oversight",
+      "status": 200,
+      "htmlBytes": 25639
+    },
+    {
+      "path": "/ar/insights/automation-with-oversight",
+      "status": 200,
+      "htmlBytes": 27340
+    },
+    {
+      "path": "/insights/arabic-first",
+      "status": 200,
+      "htmlBytes": 25656
+    },
+    {
+      "path": "/ar/insights/arabic-first",
+      "status": 200,
+      "htmlBytes": 27459
+    },
+    {
+      "path": "/404",
+      "status": 200,
+      "htmlBytes": 23913
+    },
+    {
+      "path": "/ar/404",
+      "status": 200,
+      "htmlBytes": 25078
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "type": "application/xml"
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/not-a-real-page",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    }
+  ]
+}

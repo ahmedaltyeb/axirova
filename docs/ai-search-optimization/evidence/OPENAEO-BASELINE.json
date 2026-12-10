@@ -1,0 +1,192 @@
+{
+  "domain": "axirova.si",
+  "score": 25,
+  "band": "Not retrievable",
+  "verdict": "Invisible to AI crawlers.",
+  "sub": "Your content only appears after JavaScript runs, a crawler receives an empty page. This caps everything else.",
+  "fixCount": 2,
+  "edgeOk": true,
+  "bots": [
+    {
+      "name": "GPTBot",
+      "surface": "ChatGPT",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "OAI-SearchBot",
+      "surface": "ChatGPT",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "ClaudeBot",
+      "surface": "Claude",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "Claude-SearchBot",
+      "surface": "Claude",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "PerplexityBot",
+      "surface": "Perplexity",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "Googlebot",
+      "surface": "AI Overviews",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "Bingbot",
+      "surface": "Copilot",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "Applebot",
+      "surface": "Siri",
+      "kind": "fetched",
+      "status": 200,
+      "server": "Netlify",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "Google-Extended",
+      "surface": "Gemini",
+      "kind": "policy",
+      "status": null,
+      "ok": true,
+      "note": "robots.txt token only, no crawler identifies as it"
+    }
+  ],
+  "platform": {
+    "id": "custom",
+    "name": "a custom or self-hosted site"
+  },
+  "pageType": "homepage",
+  "checksScored": 6,
+  "checksNotApplicable": 2,
+  "crawlerEvidence": {
+    "method": "We request the page with each crawler's user agent, from this machine.",
+    "limitation": "A real crawler arrives from its operator's published address range. A firewall that checks the address can refuse us and allow the real one, or the reverse. Treat this as an indication.",
+    "settles_it": "Your own server logs. Run `openaeo-audit log <file>` to read one, or use the aeo_read_log tool, and it will check every crawler against the range its operator publishes. Nothing leaves your machine.",
+    "confidence": {
+      "level": "clear",
+      "control": 200,
+      "note": "Every crawler we asked was served, and so was a plain unidentified client."
+    }
+  },
+  "checks": [
+    {
+      "label": "Content readable in raw HTML",
+      "status": "fail",
+      "detail": "no content before JS runs",
+      "applicable": true,
+      "notApplicableWhy": null
+    },
+    {
+      "label": "robots.txt allows GPTBot, ClaudeBot, PerplexityBot",
+      "status": "pass",
+      "detail": "AI bots allowed",
+      "applicable": true,
+      "notApplicableWhy": null
+    },
+    {
+      "label": "llms.txt index present",
+      "status": "pass",
+      "detail": "found",
+      "applicable": true,
+      "notApplicableWhy": null
+    },
+    {
+      "label": "Organization + WebSite JSON-LD",
+      "status": "fail",
+      "detail": "no JSON-LD",
+      "applicable": true,
+      "notApplicableWhy": null
+    },
+    {
+      "label": "Product / Offer schema with price",
+      "status": "warn",
+      "detail": "nothing is sold on this page",
+      "applicable": false,
+      "notApplicableWhy": "This page shows no price, so Offer schema here would describe a product that is not on it."
+    },
+    {
+      "label": "Answer + a number in the first 100 words",
+      "status": "warn",
+      "detail": "vague / no title or meta",
+      "applicable": true,
+      "notApplicableWhy": null
+    },
+    {
+      "label": "FAQPage schema mirroring the page",
+      "status": "fail",
+      "detail": "no question and answer content here",
+      "applicable": false,
+      "notApplicableWhy": "This page asks no questions, so FAQPage schema here would be markup with nothing behind it."
+    },
+    {
+      "label": "Freshness date that is true",
+      "status": "warn",
+      "detail": "no freshness signal",
+      "applicable": true,
+      "notApplicableWhy": null
+    }
+  ],
+  "fixes": [
+    {
+      "title": "Prerender content so crawlers get real HTML",
+      "check": "Content readable in raw HTML",
+      "why": "AI crawlers do not run your JavaScript. If content only appears after hydration, they receive an empty page, this caps your whole score.",
+      "how": "Server-render or statically prerender the page so the full markup is in the first HTTP response."
+    },
+    {
+      "title": "Add Organization + WebSite JSON-LD",
+      "check": "Organization + WebSite JSON-LD",
+      "why": "Structured identity is how assistants know who you are and connect your name to your site.",
+      "how": "Add an Organization node (name, url, sameAs) and a WebSite node in a JSON-LD <script>."
+    },
+    {
+      "title": "Rewrite the first 100 words to answer + cite a number",
+      "check": "Answer + a number in the first 100 words",
+      "why": "Assistants lift the first concrete, specific sentence. Adjectives don't get quoted; numbers do.",
+      "how": "Lead with what you are, who it's for, and one verifiable specific (a price, a count, a founding year)."
+    },
+    {
+      "title": "Emit a truthful dateModified",
+      "check": "Freshness date that is true",
+      "why": "Assistants prefer sources that signal they're current.",
+      "how": "Add a truthful dateModified to your schema and keep it accurate, do not fake it."
+    }
+  ]
+}

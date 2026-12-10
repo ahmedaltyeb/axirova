@@ -1,0 +1,20 @@
+[
+  "src/App.jsx",
+  "src/main.jsx",
+  "src/components/AutomationService.jsx",
+  "src/components/QuoteForm.jsx",
+  "src/components/SEO.jsx",
+  "src/components/SiteLayout.jsx",
+  "src/content/ar.js",
+  "src/content/en.js",
+  "src/context/LanguageContext.jsx",
+  "src/pages/Collection.jsx",
+  "src/pages/Legal.jsx",
+  "src/styles/site.css",
+  "src/utils/siteData.js",
+  "scripts/generate-seo.js",
+  "public/llms.txt",
+  "public/robots.txt",
+  "public/sitemap.xml",
+  "package.json"
+]

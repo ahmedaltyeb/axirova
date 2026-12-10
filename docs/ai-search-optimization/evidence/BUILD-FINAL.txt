@@ -1,0 +1,88 @@
+
+> axirova-website@1.0.0 build
+> node scripts/build-site.js --outDir .local/ai-search-build
+
+vite v5.4.21 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 199 modules transformed.
+rendering chunks...
+computing gzip size...
+.local/ai-search-build/index.html                                           2.19 kB │ gzip:  0.95 kB
+.local/ai-search-build/.vite/manifest.json                                  5.26 kB │ gzip:  0.84 kB
+.local/ai-search-build/assets/axirova-logo-horizontal-light-BX9EvOg7.png   57.97 kB
+.local/ai-search-build/assets/axirova-logo-horizontal-C0NScXGN.png         64.74 kB
+.local/ai-search-build/assets/Collection-EeYR9LNZ.css                      18.73 kB │ gzip:  4.53 kB
+.local/ai-search-build/assets/index-Chk-_Fqq.css                          151.93 kB │ gzip: 28.53 kB
+.local/ai-search-build/assets/NotFound-BQarX3oZ.js                          0.52 kB │ gzip:  0.33 kB
+.local/ai-search-build/assets/Calculator-BcOICCnQ.js                        1.41 kB │ gzip:  0.66 kB
+.local/ai-search-build/assets/Legal-Dujb_e3P.js                             2.58 kB │ gzip:  1.70 kB
+.local/ai-search-build/assets/DigitalMarketing-DD81eiCM.js                  3.84 kB │ gzip:  1.02 kB
+.local/ai-search-build/assets/ContactPage-BkobRi11.js                       3.86 kB │ gzip:  1.99 kB
+.local/ai-search-build/assets/ChatbotWidget-C36Lp0Y8.js                     5.58 kB │ gzip:  2.25 kB
+.local/ai-search-build/assets/AboutPage-W704aF31.js                         9.04 kB │ gzip:  4.00 kB
+.local/ai-search-build/assets/MarketingQuote-YPqykvLe.js                   11.82 kB │ gzip:  3.80 kB
+.local/ai-search-build/assets/Pricing-xC7XAC0F.js                          12.54 kB │ gzip:  5.10 kB
+.local/ai-search-build/assets/MarketingAdmin-DFgRmZPE.js                   16.41 kB │ gzip:  4.86 kB
+.local/ai-search-build/assets/MarketingComponents-BkBHvFk-.js              31.75 kB │ gzip: 13.20 kB
+.local/ai-search-build/assets/QuoteForm-DI06hRA4.js                        45.58 kB │ gzip: 17.06 kB
+.local/ai-search-build/assets/Collection-CPoZusgU.js                       58.87 kB │ gzip: 22.47 kB
+.local/ai-search-build/assets/schemas-HufzVy-g.js                          89.45 kB │ gzip: 25.55 kB
+.local/ai-search-build/assets/react-vendor-BmrtlWLx.js                    141.83 kB │ gzip: 45.44 kB
+.local/ai-search-build/assets/index-CInaVVCK.js                           172.56 kB │ gzip: 64.13 kB
+✓ built in 18.97s
+vite v5.4.21 building SSR bundle for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/NotFound.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/Collection.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/Collection.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/Pricing.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/components/QuoteForm.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/components/ChatbotWidget.jsx, C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/components/DeferredQuoteForm.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/ContactPage.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/ContactPage.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/AboutPage.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/Calculator.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/Legal.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/DigitalMarketing.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/MarketingQuote.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/pages/MarketingAdmin.jsx is dynamically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/App.jsx but also statically imported by C:/Users/HP 840 G5/Downloads/Update-axirova-website/src/entry-server.jsx, dynamic import will not move module into another chunk.
+
+.local/ai-search-ssr/assets/ChatbotWidget-kJuwnEcP.js   11.12 kB
+.local/ai-search-ssr/entry-server.js                   399.04 kB
+✓ built in 2.20s
+Pre-rendered 104 routes using existing React components.

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { trackEvent } from '../utils/analytics';
 
-const WA_NUMBER = '971529307250';
+import { SITE } from '../utils/siteData';
+
+const WA_NUMBER = SITE.phone.replace(/\D/g, '');
 const WA_TEXT   = encodeURIComponent('Hi Axirova Team, I would like to schedule a product demo.');
 const WA_URL    = `https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`;
 
