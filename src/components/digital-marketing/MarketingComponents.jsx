@@ -21,7 +21,8 @@ export async function marketingAPI(resource, body, csrf, params = {}) {
     body: body ? JSON.stringify(body) : undefined,
     credentials: "same-origin",
   });
-  const data = await response.json();
+  // A platform error page (for example a function timeout) is HTML, not JSON.
+  const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data.error || "unavailable");
     error.status = response.status;

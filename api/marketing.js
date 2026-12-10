@@ -443,6 +443,7 @@ export async function handleMarketing(
             : 503;
       return json({ error: error.code }, status);
     }
+    console.error(`[marketing] unexpected ${error?.name || "error"}`);
     return json({ error: "temporarily_unavailable" }, 503);
   }
 }
