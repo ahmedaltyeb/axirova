@@ -95,7 +95,7 @@ test("every page template renders in English and Arabic", async () => {
           assert.doesNotMatch(html, /href="\/work\/rental-workspace"/);
           assert.match(html, /href="\/work\/pharmacy-operations"/);
 
-          assert.match(html, /href="\/products\/pharmaxpsm"/);
+          assert.match(html, /href="\/products\/pharmadesk"/);
           assert.match(html, /pharmadesk\/dashboard\.webp/);
         }
         if (url === "/pricing") {
@@ -123,7 +123,7 @@ test("every page template renders in English and Arabic", async () => {
           assert.match(html, /vehicles-preview\.jpg|storefront-preview\.jpg/);
           assert.doesNotMatch(html, /<img[^>]+src="[^"]+\.png"/);
         }
-        if (url === "/products/pharmaxpsm") {
+        if (url === "/products/pharmadesk") {
           assert.match(html, /pharmadesk\/dashboard\.webp/);
           assert.match(html, /workflow-tabs/);
           assert.doesNotMatch(html, /pharmaxpsm\.jpg/);
@@ -134,7 +134,7 @@ test("every page template renders in English and Arabic", async () => {
         if (url === "/work/pharmadesk-workspace") {
           assert.match(html, /pharmadesk\/dashboard\.webp/);
           assert.match(html, /workflow-tabs/);
-          assert.match(html, /href="\/request-demo\?product=pharmaxpsm"/);
+          assert.match(html, /href="\/request-demo\?product=pharmadesk"/);
         }
         if (lang === "ar")
           assert.match(html, /[\u0600-\u06ff]/, `${url} must include Arabic`);

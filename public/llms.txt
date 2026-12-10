@@ -25,14 +25,11 @@ Phone: +971 50 135 6639
 ## Products and solutions
 
 - [Pharmexa / فارمكسا](https://axirova.si/products/pharmexa): Pharmacy sales, inventory, purchasing, and reporting in one bilingual workspace. Local Desktop or cloud browser editions.
-- [PharmaDesk / فارما ديسك](https://axirova.si/products/pharmaxpsm): A locally installed desktop application for pharmacies, running on localhost, with an Arabic dashboard, point of sale, medicine catalog, inventory and reports.
+- [PharmaDesk / فارما ديسك](https://axirova.si/products/pharmadesk): A locally installed desktop application for pharmacies, running on localhost, with an Arabic dashboard, point of sale, medicine catalog, inventory and reports.
 - [UDrive / يو درايف](https://axirova.si/products/udrive): Car listings, vehicle details, booking requests, and an admin workspace.
-- [SolarERP / سولار ERP](https://axirova.si/products/solarerp): Field-service ERP
 - [Mohamina / محامينا](https://axirova.si/products/mohamina): A web SaaS for law firms, including a typing-center module, built with Django and Next.js. Part of the Smart Lawyer legal technology ecosystem.
-- [AXIROVA Fleet / أسطول أكسيروفا](https://axirova.si/products/axirova-fleet): GPS fleet tracking
-- [Axirova OS / نظام أكسيروفا](https://axirova.si/products/axirova-os): Agency operating system
 
-Product entries distinguish actual interface captures and concept illustrations. Commercial availability and scope are confirmed on enquiry. PharmaDesk is a locally installed desktop application running on localhost; it is separate from Pharmexa.
+Product entries distinguish actual interface captures and concept illustrations. Commercial availability and scope are confirmed on enquiry. Concept-stage catalog entries without a confirmed interface are not listed. PharmaDesk is a locally installed desktop application running on localhost; it is separate from Pharmexa.
 
 ## Projects and software showcases
 

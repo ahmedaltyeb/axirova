@@ -89,7 +89,7 @@ const productArtwork = {
     "Concept illustration of a pharmacy checkout terminal with medicine cartons.",
     "تصور توضيحي لجهاز نقاط بيع صيدلية مع عبوات أدوية.",
   ),
-  pharmaxpsm: pair(
+  pharmadesk: pair(
     "Concept illustration of a pharmacy inventory workspace and organized medicine stock.",
     "تصور توضيحي لمساحة إدارة مخزون صيدلية وعبوات أدوية منظمة.",
   ),
@@ -281,7 +281,7 @@ export const products = [
     ],
   ],
   [
-    "pharmaxpsm",
+    "pharmadesk",
     "PharmaDesk",
     "فارما ديسك",
     "A locally installed desktop application for pharmacies, running on localhost, with an Arabic dashboard, point of sale, medicine catalog, inventory and reports.",
@@ -359,12 +359,12 @@ export const products = [
       ? pharmexaImage
       : slug === "udrive"
         ? udriveImage
-        : slug === "pharmaxpsm"
+        : slug === "pharmadesk"
           ? pharmadeskImage
           : { src: `images/products/${slug}.jpg`, alt: productArtwork[slug] },
   ...(slug === "mohamina" ? { gallery: mohaminaGallery, galleryCaption: mohaminaImage.caption, website: pair("https://mohamina.ae/en/", "https://mohamina.ae/") } : {}),
   ...(slug === "pharmexa" ? { gallery: pharmexaGallery } : {}),
-  ...(slug === "pharmaxpsm" ? { gallery: pharmadeskGallery, galleryCaption: pair("Original Arabic screenshots · demo data. Open a preview for the full capture.", "لقطات أصلية بالعربية · بيانات تجريبية. افتح المعاينة لعرض اللقطة كاملة.") } : {}),
+  ...(slug === "pharmadesk" ? { gallery: pharmadeskGallery, galleryCaption: pair("Original Arabic screenshots · demo data. Open a preview for the full capture.", "لقطات أصلية بالعربية · بيانات تجريبية. افتح المعاينة لعرض اللقطة كاملة.") } : {}),
   ...(slug === "udrive"
     ? { gallery: udriveGallery, galleryCaption: udriveGalleryCaption }
     : {}),
@@ -455,8 +455,8 @@ export const work = [
     showcase: true,
     image: pharmadeskImage,
     gallery: pharmadeskGallery,
-    galleryCaption: products.find(p => p.slug === "pharmaxpsm").galleryCaption,
-    productSlug: "pharmaxpsm",
+    galleryCaption: products.find(p => p.slug === "pharmadesk").galleryCaption,
+    productSlug: "pharmadesk",
   } : {}),
   ...(slug === "pharmacy-operations" ? {
     showcase: true,

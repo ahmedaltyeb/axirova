@@ -5,6 +5,7 @@ import { SITE } from "../utils/siteData";
 import { products, services } from "../content/catalog";
 import QuoteForm from "../components/QuoteForm";
 import SEO from "../components/SEO";
+import { metaDescriptions } from "../content/seoContent";
 export default function ContactPage({ demo = false }) {
   const { c, lang, pick } = useContent();
   const [params] = useSearchParams();
@@ -15,7 +16,7 @@ export default function ContactPage({ demo = false }) {
   const booking=import.meta.env.VITE_BOOKING_URL;
   const title=isDemo?c.booking.title:quote?(ar?"حدثنا عمّا تريد بناءه.":"Tell us what you want to build."):(ar?"حوار يفتح خطوة مفيدة.":"A conversation. A useful next step.");
   return <>
-    <SEO title={isDemo?c.demo:quote?(ar?"اطلب عرض سعر":"Request a Quote"):c.nav.contact} description={isDemo?c.booking.text:c.descriptions.contact} />
+    <SEO title={isDemo?c.demo:quote?(ar?"اطلب عرض سعر":"Request a Quote"):c.nav.contact} description={isDemo?c.booking.text:quote?c.descriptions.contact:metaDescriptions["/contact"][ar?"ar":"en"]} />
     <section className="contact-page-intro"><div className="page-intro shell"><span className="eyebrow">AXIROVA / {c.region}</span><h1>{title}</h1><p>{isDemo?c.booking.text:c.descriptions.contact}</p><div className="enquiry-hero-tags"><span>{ar?"برمجيات وتطبيقات":"Software & apps"}</span><span>{ar?"ذكاء اصطناعي وأتمتة":"AI & automation"}</span><span>{ar?"العربية والإنجليزية":"Arabic & English"}</span></div></div></section>
     <section className="shell section contact-grid">
       <div className="form-card"><span className="section-label">{ar?"لنبدأ معاً":"LET’S BUILD WHAT’S NEXT"}</span><h2>{quote?(ar?"حدد نطاق الطلب.":"Shape your request."):c.contactUs}</h2>

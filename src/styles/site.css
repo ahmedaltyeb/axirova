@@ -3701,3 +3701,29 @@ img {
 .footer-cookie-settings:hover {
   text-decoration: underline;
 }
+/* Related pages and short lists on collection detail pages. */
+.related-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.related-links h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.related-links ul,
+.start-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+}
+.related-links a {
+  color: var(--blue2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.start-list {
+  margin-bottom: 18px;
+  line-height: 1.7;
+}

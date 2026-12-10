@@ -14,6 +14,18 @@
   included_files = ["integrations/marketing/fonts/**", "src/assets/icons/axirova-logo-horizontal.png"]
 
 [[redirects]]
+  from = "/products/pharmaxpsm"
+  to = "/products/pharmadesk"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ar/products/pharmaxpsm"
+  to = "/ar/products/pharmadesk"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/services/digital-marketing-seo"
   to = "/services/digital-marketing"
   status = 301

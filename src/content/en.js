@@ -98,7 +98,7 @@ export default {
       "Technology that understands the context behind your operations.",
     work: "Explore Pharmexa, PharmaDesk and UDrive through real product interfaces and workflows.",
     insights:
-      "Draft perspectives on software, automation, and building for the region. Editorial placeholders awaiting review.",
+      "Perspectives on software, automation, and building for the region.",
     about:
       "A founder-led software company in the UAE, building for the GCC and MENA.",
     contact:
@@ -163,7 +163,7 @@ export default {
   booking: {
     title: "See how it could work for you.",
     text: "Choose a product and tell us about your workflow. We’ll coordinate a demo directly.",
-    placeholder: "Booking calendar placeholder — scheduling link pending.",
+    placeholder: "We will reply to arrange a demo time.",
     open: "Open booking calendar",
   },
   estimator: {
@@ -187,7 +187,7 @@ export default {
       ["English", "Arabic", "Arabic & English"],
     ],
     result: "Suggested starting point",
-    note: "Placeholder logic based on scope and integrations. No cost or delivery timeline is implied.",
+    note: "A guide based on scope and integrations, not a quote or delivery timeline.",
     continue: "Discuss this scope",
   },
   notFound: "We couldn’t find that page.",
