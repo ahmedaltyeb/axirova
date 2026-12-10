@@ -157,4 +157,67 @@ Item 2 was later committed (`ba6a348`) and pushed. The Netlify deploy preview co
 - The local preview, static verifier and OpenAEO adapter follow the new layout.
 - Local result: build, 16 tests, ESLint, static check and size budget pass; all 82 sitemap URLs return 200 without redirect in the local preview.
 
-**Pending:** confirm on a new Netlify and Vercel preview.
+**Confirmed** on the Netlify preview for commit 292c233: every sitemap URL returns 200 without a redirect, unknown URLs return 404. Vercel build passed.
+
+## 13. Legal drafts and cookie consent (10 December 2026, local only)
+
+Status: **not committed, not pushed, not deployed.** The legal draft notice stays visible. The Google Apps Script integration is unchanged.
+
+### What was built
+
+- Privacy notice and terms of use drafted in English and Arabic (`src/content/legalCopy.js`, full text in `LEGAL-DRAFT-REVIEW.md`), with the owner's four decisions applied. Not legally reviewed.
+- Google Tag Manager (`GTM-KK2DM78T`, container version 2: one Google Analytics 4 property `G-20XF9ELE4J`, no advertising tags, no consent settings) no longer loads on every visit. An inline script in `index.html` sets Consent Mode defaults to denied and loads Tag Manager only after analytics is allowed. The `<noscript>` Tag Manager iframe was removed.
+- Consent banner (`src/components/ConsentBanner.jsx`, 1.7 kB gzip, loaded on demand) with Necessary only, Choose categories and Accept all, in English and Arabic. Categories: Necessary (always on), Analytics, Marketing. Footer "Cookie settings" link reopens it.
+- Google Fonts replaced by 18 self-hosted WOFF2 files (Latin, Latin Extended, Arabic subsets; about 500 kB) in `public/fonts`, served by `public/fonts/fonts.css`. The earlier "17 files" count was wrong; one file failed to download first time and was fetched again.
+
+### Checks run on a fresh copy (`.local/pre-deployment-audit-20261210-06`)
+
+| Check | Result |
+|---|---|
+| `npm test` | 16 tests, 16 pass, 0 fail |
+| `eslint .` | 0 problems |
+| `npm run build` | exit 0, 104 routes pre-rendered (112 HTML files incl. 8 redirect stubs) |
+| `npm run test:seo` | exit 0, renderedRoutes 104 |
+| `npm run test:performance` | 109,809 bytes gzip initial JavaScript, budget 110,000 |
+| External font or GTM noscript references in built HTML/CSS | 0 |
+
+### Browser checks (local preview, Chromium)
+
+| Check | Result |
+|---|---|
+| Requests to any other host before a choice | 0 (no Tag Manager, Analytics or Google Fonts) |
+| Font files | all 18 return 200 `font/woff2`; all 26 font faces report loaded |
+| Necessary only | stored `analytics:false, marketing:false`; consent update all denied; Tag Manager not requested |
+| Analytics only (via keyboard) | analytics_storage granted; ad_storage, ad_user_data, ad_personalization denied; Tag Manager requested |
+| Marketing | off by default; granted only when ticked or with Accept all |
+| Accept all | all four signals granted; Tag Manager requested |
+| Withdrawal | consent update all denied; cookies `_ga`, `_ga_20XF9ELE4J`, `_gid`, `_gat`, `_gat_gtag_…` deleted; an unrelated cookie kept |
+| Persistence | choice kept after refresh and after in-app navigation; banner not shown again; saved choice applied before Tag Manager could load |
+| Reopen | footer link shows the saved choice |
+| English and Arabic, desktop (1024 px) and mobile (375 px) | layout correct, Arabic right to left, no horizontal scroll, buttons 44 px high, no console errors |
+| Keyboard | banner is the second tab stop after the skip link; Space ticks boxes; Enter saves; visible 2 px focus outline; focus returns to "Cookie settings" after saving |
+| Screen-reader labels | each checkbox is named by its category and described by its explanation (`aria-labelledby`, `aria-describedby`); dialog named by its heading |
+
+Tag Manager requests during the consent tests were intercepted in the page, so no test traffic reached Google Analytics.
+
+### Fixed during this check
+
+- Focus was lost to the page body after saving; now returns to the control that opened the banner.
+- The banner was last in the tab order for first-time visitors; now placed right after the skip link.
+
+### Remaining issues
+
+1. **Legal review:** both documents are drafts pending a UAE-qualified legal professional; open items are listed in `LEGAL-DRAFT-REVIEW.md` (legal entity, privacy contact, processor terms, transfer basis, retention periods, applicable law).
+2. **Marketing-only choice does not load Tag Manager.** Harmless today because the container has no advertising tags. If advertising tags are added, Tag Manager must load when either category is allowed.
+3. **Not verified locally:** deletion of cookies set on the parent domain (`.axirova.si`) — the code clears host and parent-domain variants, but this can only be checked on the preview; reloading with analytics already granted was not run, to avoid sending test hits; no test with a real screen reader (labels checked in the DOM only).
+4. **Download budget:** 109.8 of 110 kB used.
+5. **Marketing quotes:** live service still reports it is not accepting requests; cause not yet confirmed (see the deployment investigation).
+6. **Unused legacy files:** `src/components/CookieConsent.jsx` and `src/utils/analytics.js` remain but are not used by the site.
+
+### Changed files (uncommitted)
+
+Modified: `index.html`, `src/components/SiteFooter.jsx`, `src/components/SiteLayout.jsx`, `src/content/legalCopy.js`, `src/pages/Legal.jsx`, `src/styles/site.css`, `docs/ai-search-optimization/PRE-DEPLOYMENT-VALIDATION.md`.
+
+New: `src/components/ConsentBanner.jsx`, `public/fonts/fonts.css`, 18 files `public/fonts/*.woff2`, `docs/ai-search-optimization/LEGAL-DRAFT-REVIEW.md`.
+
+Not part of this work: `docs/ai-search-optimization/DEPLOYMENT-INVESTIGATION.md` (untracked, from earlier work) and `Ahmed_Eltyeb_Khalifa_Accountant_CV_DRAFT.docx` (must never be committed).

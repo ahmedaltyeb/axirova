@@ -1,41 +1,60 @@
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-KK2DM78T');
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050d1a" />
     <link rel="icon" type="image/png" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    /></noscript>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <!-- Consent: Google Tag Manager loads only after a visitor allows analytics. Consent Mode defaults to denied. -->
+    <script>
+      (function (w, d) {
+        var KEY = "axirova-consent", GTM = "GTM-KK2DM78T", loaded = false, choice = null;
+        w.dataLayer = w.dataLayer || [];
+        function gtag() { w.dataLayer.push(arguments); }
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted", wait_for_update: 500 });
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          var j = d.createElement("script");
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM;
+          d.head.appendChild(j);
+        }
+        function clearAnalyticsCookies() {
+          var host = location.hostname, domains = ["", host, "." + host, "." + host.split(".").slice(-2).join(".")];
+          d.cookie.split(";").forEach(function (c) {
+            var name = c.split("=")[0].trim();
+            if (!/^_ga($|_)|^_gid$|^_gat/.test(name)) return;
+            domains.forEach(function (dm) { d.cookie = name + "=; Max-Age=0; path=/" + (dm ? "; domain=" + dm : ""); });
+          });
+        }
+        function apply(c) {
+          var ads = c.marketing ? "granted" : "denied";
+          gtag("consent", "update", { analytics_storage: c.analytics ? "granted" : "denied", ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+          if (c.analytics) load(); else clearAnalyticsCookies();
+        }
+        try {
+          var stored = JSON.parse(localStorage.getItem(KEY));
+          if (stored && stored.v === 1) choice = stored;
+        } catch (e) { /* No stored choice. */ }
+        if (choice) apply(choice);
+        w.axirovaConsent = {
+          get: function () { return choice; },
+          set: function (next) {
+            choice = { v: 1, analytics: !!next.analytics, marketing: !!next.marketing, at: new Date().toISOString() };
+            try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* Storage unavailable: applies to this page only. */ }
+            apply(choice);
+          }
+        };
+      })(window, document);
+    </script>
     <title>Axirova Technology</title>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK2DM78T"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

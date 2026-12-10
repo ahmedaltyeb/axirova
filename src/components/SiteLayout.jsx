@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { useContent } from "../content";
@@ -9,6 +9,8 @@ import BrandLogo from "./BrandLogo";
 import AssistantLauncher from "./AssistantLauncher";
 import SiteFooter from "./SiteFooter";
 
+const ConsentBanner = lazy(() => import("./ConsentBanner"));
+
 export default function SiteLayout() {
   const { c, pick } = useContent();
   const { lang } = useLanguage();
@@ -18,6 +20,13 @@ export default function SiteLayout() {
   );
   useEffect(() => {
     try { setTheme(localStorage.getItem("axirova-theme") || "light"); } catch { /* Default theme. */ }
+  }, []);
+  const [consentOpen, setConsentOpen] = useState(false);
+  useEffect(() => {
+    if (window.axirovaConsent && !window.axirovaConsent.get()) setConsentOpen(true);
+    const open = () => setConsentOpen(true);
+    window.addEventListener("axirova:consent-settings", open);
+    return () => window.removeEventListener("axirova:consent-settings", open);
   }, []);
   const location = useLocation();
   const main = useRef(null);
@@ -68,6 +77,12 @@ export default function SiteLayout() {
       <a href="#main" className="skip-link">
         {c.skip}
       </a>
+      {/* Early in the tab order so keyboard users reach the choice first; it is fixed-positioned on screen. */}
+      {consentOpen && (
+        <Suspense fallback={null}>
+          <ConsentBanner onClose={() => setConsentOpen(false)} />
+        </Suspense>
+      )}
       <header className="site-header">
         <div className="shell nav-row">
           <Link to="/" aria-label="Axirova">

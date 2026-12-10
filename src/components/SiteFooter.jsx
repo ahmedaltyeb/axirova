@@ -87,6 +87,7 @@ export default function SiteFooter() {
           location: "الإمارات العربية المتحدة",
           language: "بالعربية والإنجليزية",
           top: "العودة إلى الأعلى",
+          cookies: "إعدادات ملفات تعريف الارتباط",
           brand:
             "نبني البرمجيات ونربط الأنظمة ونبسط العمل. شريكك التقني من الفكرة إلى النمو.",
         }
@@ -104,6 +105,7 @@ export default function SiteFooter() {
           location: "United Arab Emirates",
           language: "Arabic & English",
           top: "Back to top",
+          cookies: "Cookie settings",
           brand:
             "We build software, connect systems, and simplify work. Your technology partner, from the first idea to what comes next.",
         };
@@ -213,6 +215,13 @@ export default function SiteFooter() {
           <div>
             <Link to="/privacy">{c.nav.privacy}</Link>
             <Link to="/terms">{c.nav.terms}</Link>
+            <button
+              type="button"
+              className="footer-cookie-settings"
+              onClick={() => window.dispatchEvent(new Event("axirova:consent-settings"))}
+            >
+              {copy.cookies}
+            </button>
             <span className="footer-language">{copy.language}</span>
           </div>
           <a href="#main" className="footer-top">
